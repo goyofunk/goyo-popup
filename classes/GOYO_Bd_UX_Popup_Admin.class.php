@@ -141,17 +141,7 @@ if ( ! class_exists( 'GOYO_Bd_UX_Popup_Admin' ) ) {
                 array( $this, 'admin_list' )
             );
 
-            // 임시로 팝업 공통설정 메뉴 숨김
-            /*
-            add_submenu_page(
-                'bd-ux-popup',
-                '팝업 공통설정',
-                '팝업 공통설정',
-                'edit_posts',
-                'bd-ux-popup-config',
-                array( $this, 'admin_config' )
-            );
-            */
+           
         }
 
         public function admin_list() {
@@ -168,20 +158,6 @@ if ( ! class_exists( 'GOYO_Bd_UX_Popup_Admin' ) ) {
             include GOYO_Bd_UX_POPUP_PATH . 'pages/admin_list.php';
         }
 
-        public function admin_config() {
-            $config = $this->get_config();
-
-            wp_localize_script(
-                'GOYOP-admin-script',
-                'goyopopup',
-                array(
-                    'default'   => $this->get_config( true ),
-                    'current'   => $config
-                )
-            );
-
-            include GOYO_Bd_UX_POPUP_PATH . 'pages/admin_config.php';
-        }
 
         public function admin_form() {
             $goyop_id = $this->is_set( $_REQUEST['goyop_id'], 0 );

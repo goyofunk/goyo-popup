@@ -16,7 +16,7 @@
 
             $popup_cnt++;
 
-            $popup_style  = 'style1';  
+            // style1로 고정되어 있어 popup_style 변수 제거  
             $popup_shadow = ( get_option( 'GOYOP_popup_shadow' ) == 'noshadow' ? 'noshadow' : 'shadow' ); // popup shadow check
 
             //popup shadw option
@@ -41,7 +41,7 @@
             $img_style .= ( intVal( $row->popupwidth ) > 0 && ! wp_is_mobile() ? 'max-width:' . $row->popupwidth . 'px;' : '' );
             $img_style .= ( $popup_shadow == 'shadow' ? 'box-shadow:' . $shadow_x . $shadow_y . $shadow_blur . $shadow_color . ';' : '' );
 
-            $notoday_close_color = ( ( $row->closecolor == 'goyop_black' && $popup_style == 'style1' ) || ( empty( $row->closecolor ) && $popup_style == 'style1' ) ? 'close_today_black' : 'close_today_white' );
+            $notoday_close_color = ( $row->closecolor == 'goyop_black' || empty( $row->closecolor ) ? 'close_today_black' : 'close_today_white' );
 
             $str_target = '';
             $str_target = ( $row->target == 'blank' ? 'target="_blank" title="new window"' : $str_target );
@@ -49,21 +49,17 @@
 
             $str_img_radius    = ( intVal( $row->radius ) > 0 ? 'img_radius_' . intVal( $row->radius ) : '' );
             $str_footer_radius = ( intVal( $row->radius ) > 0 ? 'footer_radius_' . intVal( $row->radius ) : '' );
-            $str_footer_style  = ( $popup_style == 'style2' && $row->closebg != null ? 'background:#' . $row->closebg . ';' : '' );
 
-            $str_notoday_style = ( $popup_style == 'style1' && ! empty( $row->closetodaycolor ) ? 'color:#' . $row->closetodatcolor . ';' : '' );
-            $str_notoday_style = ( $popup_style == 'style2' && ! empty( $row->closecolor2 ) ? 'color:#' . $row->closecolor2 . ';' : $str_notoday_style );
+            $str_notoday_style = ( ! empty( $row->closetodaycolor ) ? 'color:#' . $row->closetodatcolor . ';' : '' );
 
-            $close_color = ( $row->closecolor == 'goyop_black' && $popup_style == 'style1' || empty( $row->closecolor ) && $popup_style == 'style1' ? 'close_black' : '' );
-            $close_color = ( $row->closecolor == 'goyopop_white' && $popup_style == 'style1' ? 'close_white' : $close_color );
-            $close_color = ( $popup_style == 'style2' ? 'close_white' : $close_color );
+            $close_color = ( $row->closecolor == 'goyop_black' || empty( $row->closecolor ) ? 'close_black' : '' );
+            $close_color = ( $row->closecolor == 'goyopop_white' ? 'close_white' : $close_color );
 
-            $str_popclose_style = ( $popup_style == 'style1' && ! empty( $row->singleclosecolor ) ? 'color:#'. $row->singleclosecolor .';' : '' );
-            $str_popclose_style = ( $popup_style == 'style2' && ! empty( $row->closecolor2 ) ? 'color:#'. $row->closecolor2 .';' : $str_popclose_style );
+            $str_popclose_style = ( ! empty( $row->singleclosecolor ) ? 'color:#'. $row->singleclosecolor .';' : '' );
         ?>
 
         <article id="popup<?php echo $row->rowid; ?>" class="goyopop-bgs <?php echo ( $row->mobile == 0 ? 'mobile_hidden_check' : '' ); ?>" style="<?php echo $article_style; ?>">
-            <div class="goyopop_bg_page <?php echo ( $popup_style . ' ' . $popup_shadow ); ?>">
+            <div class="goyopop_bg_page style1 <?php echo $popup_shadow; ?>">
                 <div class="goyo-popup">
                     <div>
                         <?php if ( $row->imglink != '' && $row->imglink != 'http://' ) : ?>
@@ -90,7 +86,7 @@
                     </div>
                 </div>
 
-                <div class="popup_footer <?php echo $str_footer_radius; ?>" style="<?php echo $str_footer_style; ?>">
+                <div class="popup_footer <?php echo $str_footer_radius; ?>">
                     <div class="notoday"><p class="<?php echo $notoday_close_color; ?>" style="<?php echo $str_notoday_style; ?>"><i class="fa fa-check-square-o"></i> <?php _e( '오늘 하루 보지 않음', 'goyo-bd-ux-popup' ); ?></div>
                 </div>
                 <div class="popclose"><p class="<?php echo $close_color; ?>" style="<?php echo $str_popclose_style; ?>"><i class="fa fa-times"></i></p></div>

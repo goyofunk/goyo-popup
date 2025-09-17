@@ -7,7 +7,6 @@ if ( ! class_exists( 'GOYO_Bd_UX_Popup_Front' ) ) {
         }
 
         public function __construct() {
-            // add_action( 'wp_footer', array( $this, 'show' ) );
 
             add_filter( 'body_class', array( $this, 'body_class' ) );
 
