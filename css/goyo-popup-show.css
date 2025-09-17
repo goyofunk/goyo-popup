@@ -70,7 +70,7 @@
 /* PC */
 /*#goyo_popup_container #goyo_popup_pc_cursor {width: 61px;height: 61px;position: absolute;top: 0;left: 0;border: 2px solid #fff;border-radius: 50%;z-index: 99999;pointer-events: none;display: none;}
 #goyo_popup_container #goyo_popup_pc_cursor > span {display: block;width: 100%;height: 100%;font-family: Lato, 'Helvetica Neue', Arial, Helvetica, sans-serif;font-size: 11px;line-height: 59px;font-weight: normal;text-align: center;color: #fff;}*/
-#goyo_popup_container.pc .goyo_popup_item {position: absolute;top: 0px;left: 0px;display: none;margin:0;padding-bottom: 41px;}
+#goyo_popup_container.pc .goyo_popup_item {position: absolute;top: 0px;left: 0px;display: none;margin:0;}
 #goyo_popup_container.pc .goyo_popup_item.multiple {position: fixed;display: none;}
 #goyo_popup_container.pc .goyo_popup_controller {position: absolute;height: 41px;left: 0;bottom: 0;}
 #goyo_popup_container.pc .goyo_popup_notoday {position:relative;padding: 0 12px;font-size: 14px;line-height: 41px;}
@@ -79,7 +79,7 @@
 #goyo_popup_container.pc .goyo_popup_close > i:after {display: none;}
 
 /* PC popup style1 */
-#goyo_popup_container.pc .goyo_popup_item.primary {padding-bottom: 41px;}
+
 #goyo_popup_container.pc .goyo_popup_item.primary .goyo_popup_controller {background: #000;}
 #goyo_popup_container.pc .goyo_popup_item.primary .goyo_popup_notoday {color: #fff;}
 #goyo_popup_container.pc .goyo_popup_item.primary .goyo_popup_close {right: 0;bottom: 0;}
