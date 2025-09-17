@@ -20,7 +20,7 @@
 
                     <a class="goyo_isotope_list_link" href="<?php echo $row->imglink; ?>" <?php echo ( $row->target == 'blank' ? 'target="_blank"' : '' ); ?>>
                         <figure class="goyo_isotope_list_thumb">
-                            <img src="<?php echo $row->img_src; ?>" alt="GOYO_Bd_UX_popup_<?php echo $row->rowid; ?>" />
+                            <img src="<?php echo $row->img_src; ?>" alt="POPUP_<?php echo $row->rowid; ?>" />
                         </figure><!-- .goyo_isotope_list_thumb -->
                     </a><!-- .goyo_isotope_list_link -->
 
@@ -28,7 +28,7 @@
 
                     <span class="goyo_isotope_list_link">
                         <figure class="goyo_isotope_list_thumb">
-                            <img src="<?php echo $row->img_src; ?>" alt="GOYO_Bd_UX_popup_<?php echo $row->rowid; ?>" />
+                            <img src="<?php echo $row->img_src; ?>" alt="POPUP_<?php echo $row->rowid; ?>" />
                         </figure><!-- .goyo_isotope_list_thumb -->
                     </span>
 

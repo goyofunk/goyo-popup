@@ -16,7 +16,7 @@
 
             $popup_cnt++;
 
-            $popup_style  = 'style1';       // 항상 style1 사용
+            $popup_style  = 'style1';  
             $popup_shadow = ( get_option( 'GOYOP_popup_shadow' ) == 'noshadow' ? 'noshadow' : 'shadow' ); // popup shadow check
 
             //popup shadw option
