@@ -1,0 +1,68 @@
+@font-face {
+  font-family: 'goyo-font';
+  src:  url('fonts/goyo-font.eot?37f790');
+  src:  url('fonts/goyo-font.eot?37f790#iefix') format('embedded-opentype'),
+    url('fonts/goyo-font.ttf?37f790') format('truetype'),
+    url('fonts/goyo-font.woff?37f790') format('woff'),
+    url('fonts/goyo-font.svg?37f790#goyo-font') format('svg');
+  font-weight: normal;
+  font-style: normal;
+}
+
+[class^="goyo-"], [class*=" goyo-"] {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: 'goyo-font' !important;
+  speak: none;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.goyo-icon-setting:before {
+  content: "\e900";
+}
+.goyo-icon-preview:before {
+  content: "\e901";
+}
+.goyo-icon-pencil:before {
+  content: "\e902";
+}
+.goyo-icon-delete:before {
+  content: "\e903";
+}
+.goyo-icon-plus:before {
+  content: "\e904";
+}
+.goyo-icon-question:before {
+  content: "\e905";
+}
+.goyo-icon-undo:before {
+  content: "\e906";
+}
+.goyo-icon-calendar:before {
+  content: "\e907";
+}
+.goyo-icon-search:before {
+  content: "\e908";
+}
+.goyo-icon-check:before {
+  content: "\e909";
+}
+.goyo-icon-arrow-down:before {
+  content: "\e90a";
+}
+.goyo-icon-arrow-right:before {
+  content: "\e90b";
+}
+.goyo-icon-arrow-up:before {
+  content: "\e90c";
+}
+.goyo-icon-arrow-left:before {
+  content: "\e90d";
+}
