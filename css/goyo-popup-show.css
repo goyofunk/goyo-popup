@@ -109,22 +109,3 @@ html.mobile body.bd_ux_popup_scroll_remove {overflow:hidden;}
 #goyo_popup_container.mobile.only_one_slide .goyo_popup_playground {opacity:1;visibility: visible;position: absolute;width: auto;height: auto;z-index: 1000000;}
 #goyo_popup_container.mobile.only_one_slide .goyo_popup_item {margin-right: 0;width: 300px;height: 377px;}
 
-/* @media (max-width:420px) {
-    #goyo_popup_container .goyo_popup_item {width: 300px;height: 343px;}
-    #goyo_popup_container.mobile .goyo_popup_item {width: 300px;height: 343px;}
-    #goyo_popup_container.mobile img {width: 300px;height: 293px;object-fit: cover;object-position: center;}
-    #goyo_popup_container.mobile.only_one_slide .goyo_popup_item {width: 300px;height: 343px;}
-    #goyo_popup_container img {width: 300px;height: 343px;object-fit: cover;object-position: center;}
-}
-
-@media (max-width:540px) {
-	
-    #goyo_popup_container img {width: 350px;height: 400px;object-fit: cover;object-position: center;}
-	
-}
-
-@media (max-height:540px) and (orientation:landscape) {
-	
-	#goyo_popup_container img {width: 350px;height: 400px;object-fit: cover;object-position: center;}
-	
-} */
