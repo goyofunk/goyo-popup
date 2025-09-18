@@ -77,23 +77,46 @@ if ( ! class_exists( 'GOYO_Bd_UX_Popup_Front' ) ) {
 
 
         public function enqueue_scripts() {
-            wp_enqueue_style( 'GOYOP-popup-show', GOYO_Bd_UX_POPUP_URL . '/css/goyo-popup-show.css', null, '1.1.4' );
-            wp_enqueue_style( 'GOYOP-font-awesome', GOYO_Bd_UX_POPUP_URL . '/css/font-awesome.min.css', null, '4.1.0' );
-            wp_enqueue_style( 'slick', GOYO_Bd_UX_POPUP_URL . '/css/vendors/slider/slick/slick.css', array(), '1.6.0');
+            // 활성화된 팝업이 있는지 확인
+            $type = ( $this->is_mobile() ? 'mobile' : 'pc' );
+            $list = $this->get_list( 'publish', $type );
 
-            wp_enqueue_script( 'jquery-ui-draggable' );
-            wp_enqueue_script( 'GOYOP-jquery-cookie', GOYO_Bd_UX_POPUP_URL . '/js/jquery.cookie.js', array( 'jquery' ), '1.4.0', true );
-            wp_enqueue_script( 'GOYOP-touchswipe', GOYO_Bd_UX_POPUP_URL . '/js/jquery.touchSwipe.min.js', array(), '1.6', true );
-            wp_enqueue_script( 'GOYOP-imageloaded', GOYO_Bd_UX_POPUP_URL . '/js/imagesloaded.pkgd.min.js', array( 'jquery' ), '3.1.8', true );
-            wp_enqueue_script( 'GOYOP-show-script', GOYO_Bd_UX_POPUP_URL . '/js/goyo-popup-show.js', array( 'jquery', 'GOYOP-jquery-cookie' ), '1.1.9', true );
-            wp_enqueue_script( 'slick', GOYO_Bd_UX_POPUP_URL . '/js/vendors/slider/slick/slick.min.js', array('jquery'), '1.6.0', true);
+            // 현재 페이지에 표시될 팝업이 있는지 필터링
+            if ( ! ( is_home() || is_front_page() ) ) {
+                $list = array_filter( $list, function ( $arr ) {
+                    return ( $this->is_set( $_COOKIE['goyo_popup_' . $arr['id'] ], '' ) != 'today_none' && in_array( get_the_ID(), $arr['post_ids'] ) );
+                } );
+            } else {
+                $list = array_filter( $list, function ( $arr ) {
+                    return ( $this->is_set( $_COOKIE['goyo_popup_' . $arr['id'] ], '' ) != 'today_none' && empty( $arr['post_ids'] ) );
+                } );
+            }
 
-            wp_localize_script( 'GOYOP-show-script', '__GOYOP', array(
-                'home_url'  => get_home_url(),
-                'blog_id'   => get_current_blog_id(),
-                'language'  => get_locale(),
-                'is_home'   => is_front_page() || is_home(),
-            ) );
+            // goyo-nopopup 파라미터가 있으면 팝업 비활성화
+            if ( $this->is_set( $_REQUEST['goyo-nopopup'] ) == 'Y' ) {
+                $list = array();
+            }
+
+            // 활성화된 팝업이 있을 때만 파일 로드
+            if ( count( $list ) > 0 ) {
+                wp_enqueue_style( 'GOYOP-popup-show', GOYO_Bd_UX_POPUP_URL . '/css/goyo-popup-show.css', null, '1.1.4' );
+                wp_enqueue_style( 'GOYOP-font-awesome', GOYO_Bd_UX_POPUP_URL . '/css/font-awesome.min.css', null, '4.1.0' );
+                wp_enqueue_style( 'slick', GOYO_Bd_UX_POPUP_URL . '/css/vendors/slider/slick/slick.css', array(), '1.6.0');
+
+                wp_enqueue_script( 'jquery-ui-draggable' );
+                wp_enqueue_script( 'GOYOP-jquery-cookie', GOYO_Bd_UX_POPUP_URL . '/js/jquery.cookie.js', array( 'jquery' ), '1.4.0', true );
+                wp_enqueue_script( 'GOYOP-touchswipe', GOYO_Bd_UX_POPUP_URL . '/js/jquery.touchSwipe.min.js', array(), '1.6', true );
+                wp_enqueue_script( 'GOYOP-imageloaded', GOYO_Bd_UX_POPUP_URL . '/js/imagesloaded.pkgd.min.js', array( 'jquery' ), '3.1.8', true );
+                wp_enqueue_script( 'GOYOP-show-script', GOYO_Bd_UX_POPUP_URL . '/js/goyo-popup-show.js', array( 'jquery', 'GOYOP-jquery-cookie' ), '1.1.9', true );
+                wp_enqueue_script( 'slick', GOYO_Bd_UX_POPUP_URL . '/js/vendors/slider/slick/slick.min.js', array('jquery'), '1.6.0', true);
+
+                wp_localize_script( 'GOYOP-show-script', '__GOYOP', array(
+                    'home_url'  => get_home_url(),
+                    'blog_id'   => get_current_blog_id(),
+                    'language'  => get_locale(),
+                    'is_home'   => is_front_page() || is_home(),
+                ) );
+            }
         }
 
 
