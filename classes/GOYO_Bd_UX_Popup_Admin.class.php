@@ -10,6 +10,11 @@ if ( ! class_exists( 'GOYO_Bd_UX_Popup_Admin' ) ) {
             global $wpdb;
 
             $table = $wpdb->prefix . GOYO_Bd_UX_POPUP_TABLE;
+            $old_table = $wpdb->prefix . 'GOYO_Bd_UX_popup'; // 이전 테이블명
+            
+            // 이전 테이블명으로 데이터가 있는지 확인
+            $old_table_exists = $wpdb->get_var( "SHOW TABLES LIKE '{$old_table}'" );
+            
             $char = $wpdb->get_charset_collate();
             $sql = "    CREATE TABLE IF NOT EXISTS `{$table}` (
                             `id` BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '팝업 ID',
@@ -40,13 +45,31 @@ if ( ! class_exists( 'GOYO_Bd_UX_Popup_Admin' ) ) {
             ";
 
             $wpdb->query( $sql );
+            
+            // 이전 테이블이 존재하고 새 테이블이 비어있다면 데이터 마이그레이션
+            if ( $old_table_exists ) {
+                $new_table_count = $wpdb->get_var( "SELECT COUNT(*) FROM `{$table}`" );
+                $old_table_count = $wpdb->get_var( "SELECT COUNT(*) FROM `{$old_table}`" );
+                
+                if ( $new_table_count == 0 && $old_table_count > 0 ) {
+                    // 데이터 마이그레이션
+                    $wpdb->query( "INSERT INTO `{$table}` SELECT * FROM `{$old_table}`" );
+                    
+                    // 마이그레이션 완료 후 이전 테이블 삭제
+                    $wpdb->query( "DROP TABLE IF EXISTS `{$old_table}`" );
+                }
+            }
         }
 
         public static function uninstall() {
             global $wpdb;
 
             $table = $wpdb->prefix . GOYO_Bd_UX_POPUP_TABLE;
+            $old_table = $wpdb->prefix . 'GOYO_Bd_UX_popup'; // 이전 테이블명
+            
+            // 현재 테이블과 이전 테이블 모두 삭제
             $wpdb->query( " DROP TABLE IF EXISTS `{$table}` " );
+            $wpdb->query( " DROP TABLE IF EXISTS `{$old_table}` " );
 
             delete_option( 'goyopopup_config' );
         }
@@ -203,11 +226,19 @@ if ( ! class_exists( 'GOYO_Bd_UX_Popup_Admin' ) ) {
                     try {
                         $data = $this->esc_attr( $this->is_set( $_POST['goyopopup'], array() ) );
 
-                        // 체크박스 uncheck 처리
-                        $this->is_set( $data['use_flag'], 'N' );
-                        $this->is_set( $data['platform'], 'A' );
-                        $this->is_set( $data['always_flag'], 'N' );
-                        $this->is_set( $data['target'], 'N' );
+                        // 체크박스 uncheck 처리 - 기본값 설정
+                        if ( ! isset( $data['use_flag'] ) ) {
+                            $data['use_flag'] = 'N';
+                        }
+                        if ( ! isset( $data['platform'] ) ) {
+                            $data['platform'] = 'A';
+                        }
+                        if ( ! isset( $data['always_flag'] ) ) {
+                            $data['always_flag'] = 'N';
+                        }
+                        if ( ! isset( $data['target'] ) ) {
+                            $data['target'] = 'N';
+                        }
 
                         if ( $data ) {
                             $popup_id = $this->is_set( $data['id'], 0 );

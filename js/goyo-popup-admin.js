@@ -1111,7 +1111,7 @@ function goyopopup_form_submit() {
         } catch ( e ) {
 
             alert( e.message );
-            location.rleoad();
+            location.reload();
 
         }
 

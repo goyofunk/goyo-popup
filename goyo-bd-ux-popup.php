@@ -9,7 +9,7 @@
 define( 'GOYO_Bd_UX_POPUP_PATH', plugin_dir_path( __FILE__ ) );
 define( 'GOYO_Bd_UX_POPUP_URL', plugins_url( '', __FILE__ ) );
 define( 'GOYO_Bd_UX_POPUP_BASENAME', dirname( plugin_basename( __FILE__ ) ) );
-define( 'GOYO_Bd_UX_POPUP_TABLE', 'GOYO_Bd_UX_popup' );
+define( 'GOYO_Bd_UX_POPUP_TABLE', 'goyo_bd_ux_popup' );
 
 // add_image_size( 'goyopopup_thumbnail', 150, 150, true );
 
