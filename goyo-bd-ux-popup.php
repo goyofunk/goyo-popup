@@ -1,7 +1,6 @@
 <?php defined( 'ABSPATH' ) or die( 'Nothing to see here.' ); // Security (disable direct access).
 /*
  * Plugin Name: 고요펑크 팝업창
- * Plugin URI: http://goyofunk.com
  * Description: 팝업창 플러그인
  * Author: GOYOFUNK
 
