@@ -2,7 +2,7 @@
 /*
  * Plugin Name: 고요펑크 팝업창
  * Description: 팝업창 플러그인
- * Author: GOYOFUNK
+ * Author: 고요펑크
 
 */
 
