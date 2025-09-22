@@ -45,10 +45,10 @@
 /* basic style */
 #goyo_popup_container {font-family: "Pretendard Variable", Pretendard, 'SF Pro KR', 'SF Pro Text', 'Apple Gothic', 'Malgun Gothic',  'Dotum', sans-serif;}
 #goyo_popup_container a {text-decoration: none;}
-#goyo_popup_container img {width: 350px;height: 400px;object-fit: cover;object-position: center;}
+#goyo_popup_container img {object-fit: cover;object-position: center;}
 #goyo_popup_container .goyo_popup_item_content {cursor: move;}
 #goyo_popup_container #goyo_popup_overlay {position: fixed;top: 0px;left: 0px;width: 100%;height: 100%;z-index: 100000;background: #000;opacity: 0.7;display: none;}
-#goyo_popup_container .goyo_popup_item {position: relative;z-index: 100010;line-height: 0;width: 350px;height: 440px; }
+#goyo_popup_container .goyo_popup_item {position: relative;z-index: 100010;line-height: 0; }
 #goyo_popup_container .goyo_popup_item_content {position: relative;}
 #goyo_popup_container .goyo_popup_item_content a img {cursor: pointer;}
 #goyo_popup_container .goyo_popup_controller {width: 100%;position: relative;font-size: 0;z-index: 10;}
