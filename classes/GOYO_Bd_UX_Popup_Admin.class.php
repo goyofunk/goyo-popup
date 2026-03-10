@@ -226,6 +226,18 @@ if ( ! class_exists( 'GOYO_Bd_UX_Popup_Admin' ) ) {
                     try {
                         $data = $this->esc_attr( $this->is_set( $_POST['goyopopup'], array() ) );
 
+                        // 텍스트 전용 제목/내용은 HTML 태그를 허용해야 하므로 엔티티 인코딩을 복원 후 허용 태그만 남긴다.
+                        if ( isset( $data['options'] ) && is_array( $data['options'] ) ) {
+                            if ( isset( $data['options']['text_title'] ) ) {
+                                $decoded_title = htmlspecialchars_decode( htmlspecialchars_decode( $data['options']['text_title'], ENT_QUOTES ), ENT_QUOTES );
+                                $data['options']['text_title'] = wp_kses_post( $decoded_title );
+                            }
+                            if ( isset( $data['options']['text_content'] ) ) {
+                                $decoded_content = htmlspecialchars_decode( htmlspecialchars_decode( $data['options']['text_content'], ENT_QUOTES ), ENT_QUOTES );
+                                $data['options']['text_content'] = wp_kses_post( $decoded_content );
+                            }
+                        }
+
                         // 체크박스 uncheck 처리 - 기본값 설정
                         if ( ! isset( $data['use_flag'] ) ) {
                             $data['use_flag'] = 'N';
@@ -244,7 +256,13 @@ if ( ! class_exists( 'GOYO_Bd_UX_Popup_Admin' ) ) {
                             $popup_id = $this->is_set( $data['id'], 0 );
 
                             if ( ! $this->is_set( $data['image'] ) ) {
-                                wp_send_json_error( '기본 이미지를 선택해주세요.' );
+                                $text_options = $this->is_set( $data['options'], array() );
+                                $text_title = trim( $this->is_set( $text_options['text_title'], '' ) );
+                                $text_content = trim( $this->is_set( $text_options['text_content'], '' ) );
+
+                                if ( empty( $text_title ) && empty( $text_content ) ) {
+                                    wp_send_json_error( '기본 이미지를 선택하거나 텍스트를 입력해주세요.' );
+                                }
                             }
 
                             $res = $this->set_item( $data, $popup_id );

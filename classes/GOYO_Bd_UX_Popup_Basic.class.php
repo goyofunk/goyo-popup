@@ -106,7 +106,13 @@ if ( ! class_exists( 'GOYO_Bd_UX_Popup_Basic' ) ) {
                 'options'       => array(
                                     'top'           => $this->is_set( $tmp_options['top'], 0 ),
                                     'left'          => $this->is_set( $tmp_options['left'], 0 ),
-                           
+                                    'width'         => $this->is_set( $tmp_options['width'], 0 ),
+                                    'height'        => $this->is_set( $tmp_options['height'], 0 ),
+                                    'text_title'    => htmlspecialchars_decode( htmlspecialchars_decode( $this->is_set( $tmp_options['text_title'], '' ), ENT_QUOTES ), ENT_QUOTES ),
+                                    'text_content'  => htmlspecialchars_decode( htmlspecialchars_decode( $this->is_set( $tmp_options['text_content'], '' ), ENT_QUOTES ), ENT_QUOTES ),
+                                    'text_background_color' => $this->is_set( $tmp_options['text_background_color'], '#00b593' ),
+                                    'text_title_color'      => $this->is_set( $tmp_options['text_title_color'], '#ffffff' ),
+                                    'text_content_color'    => $this->is_set( $tmp_options['text_content_color'], '#ffffff' ),
                                 ),
                 'sort'          => $this->is_set( $res['sort'], 0 ),
             );

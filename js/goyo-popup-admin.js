@@ -307,6 +307,22 @@ function switch_init() {
  * @author STUDIO-GOYO (SUMI, 201)
  */
 function click_button() {
+    var DEFAULT_TEXT_BACKGROUND_COLOR = '#00b593';
+    var DEFAULT_TEXT_TITLE_COLOR = '#ffffff';
+    var DEFAULT_TEXT_CONTENT_COLOR = '#ffffff';
+
+    function sync_text_only_ui( $register_wrap ) {
+        var title = $.trim( $register_wrap.find( '[name="goyopopup[options][text_title]"]' ).val() );
+        var content = $.trim( $register_wrap.find( '[name="goyopopup[options][text_content]"]' ).val() );
+        var has_text = ( !! title || !! content );
+        var $desc = $register_wrap.find( '.goyo_popup_register_text_only_desc' );
+        var $actions = $register_wrap.find( '.goyo_popup_register_text_only_actions' );
+
+        $desc.toggleClass( 'active', has_text );
+        $actions.toggleClass( 'active', has_text );
+        $desc.find( 'strong' ).text( title || '제목 없음' );
+        $desc.find( 'span' ).text( content || '내용 없음' );
+    }
 
     $( document ).on( 'click', '.url_clear', function () {
 
@@ -407,6 +423,120 @@ function click_button() {
         goyo_media.open();
 
         return false;
+
+    } );
+
+    // TEXT ONLY MODAL OPEN
+    $( document ).on( 'click', '.btn_text_only_open, .btn_text_only_edit', function () {
+
+        var $register_wrap = $( this ).closest( '#goyo_popup_register' );
+        var $modal = $register_wrap.find( '.goyo_popup_text_only_modal' );
+        var title = $register_wrap.find( '[name="goyopopup[options][text_title]"]' ).val() || '';
+        var content = $register_wrap.find( '[name="goyopopup[options][text_content]"]' ).val() || '';
+        var background_color = $register_wrap.find( '[name="goyopopup[options][text_background_color]"]' ).val() || DEFAULT_TEXT_BACKGROUND_COLOR;
+        var title_color = $register_wrap.find( '[name="goyopopup[options][text_title_color]"]' ).val() || DEFAULT_TEXT_TITLE_COLOR;
+        var content_color = $register_wrap.find( '[name="goyopopup[options][text_content_color]"]' ).val() || DEFAULT_TEXT_CONTENT_COLOR;
+        var has_minicolors = ( typeof $.fn.minicolors !== 'undefined' );
+
+        $modal.find( '.text_only_title' ).val( title );
+        $modal.find( '.text_only_content' ).val( content );
+        $modal.find( '.text_only_background_color' ).val( background_color );
+        $modal.find( '.text_only_title_color' ).val( title_color );
+        $modal.find( '.text_only_content_color' ).val( content_color );
+
+        if ( has_minicolors ) {
+            $modal.find( '.text_only_background_color' ).minicolors( 'value', background_color );
+            $modal.find( '.text_only_title_color' ).minicolors( 'value', title_color );
+            $modal.find( '.text_only_content_color' ).minicolors( 'value', content_color );
+        }
+
+        $modal.fadeIn( 120 );
+
+        return false;
+
+    } );
+
+    // TEXT ONLY MODAL CLOSE (취소 버튼)
+    $( document ).on( 'click', '.btn_text_only_cancel', function () {
+
+        $( this ).closest( '.goyo_popup_text_only_modal' ).fadeOut( 120 );
+
+        return false;
+
+    } );
+
+    // TEXT ONLY MODAL CLOSE (배경 클릭)
+    $( document ).on( 'click', '.goyo_popup_text_only_modal', function ( e ) {
+
+        if ( e.target !== this ) {
+            return;
+        }
+
+        $( this ).fadeOut( 120 );
+
+        return false;
+
+    } );
+
+    // TEXT ONLY DELETE
+    $( document ).on( 'click', '.btn_text_only_delete', function () {
+
+        var $register_wrap = $( this ).closest( '#goyo_popup_register' );
+
+        $register_wrap.find( '[name="goyopopup[options][text_title]"]' ).val( '' );
+        $register_wrap.find( '[name="goyopopup[options][text_content]"]' ).val( '' );
+        $register_wrap.find( '[name="goyopopup[options][text_background_color]"]' ).val( DEFAULT_TEXT_BACKGROUND_COLOR );
+        $register_wrap.find( '[name="goyopopup[options][text_title_color]"]' ).val( DEFAULT_TEXT_TITLE_COLOR );
+        $register_wrap.find( '[name="goyopopup[options][text_content_color]"]' ).val( DEFAULT_TEXT_CONTENT_COLOR );
+
+        sync_text_only_ui( $register_wrap );
+
+        return false;
+
+    } );
+
+    // TEXT ONLY MODAL SAVE
+    $( document ).on( 'click', '.btn_text_only_save', function () {
+
+        var $modal = $( this ).closest( '.goyo_popup_text_only_modal' );
+        var $register_wrap = $modal.closest( '#goyo_popup_register' );
+        var title = $.trim( $modal.find( '.text_only_title' ).val() );
+        var content = $.trim( $modal.find( '.text_only_content' ).val() );
+        var background_color = $.trim( $modal.find( '.text_only_background_color' ).val() ) || DEFAULT_TEXT_BACKGROUND_COLOR;
+        var title_color = $.trim( $modal.find( '.text_only_title_color' ).val() ) || DEFAULT_TEXT_TITLE_COLOR;
+        var content_color = $.trim( $modal.find( '.text_only_content_color' ).val() ) || DEFAULT_TEXT_CONTENT_COLOR;
+        var $title_input = $register_wrap.find( '[name="goyopopup[options][text_title]"]' );
+        var $content_input = $register_wrap.find( '[name="goyopopup[options][text_content]"]' );
+        var $background_color_input = $register_wrap.find( '[name="goyopopup[options][text_background_color]"]' );
+        var $title_color_input = $register_wrap.find( '[name="goyopopup[options][text_title_color]"]' );
+        var $content_color_input = $register_wrap.find( '[name="goyopopup[options][text_content_color]"]' );
+
+        if ( ! title && ! content ) {
+            alert( '제목 또는 내용을 입력해주세요.' );
+            return false;
+        }
+
+        $title_input.val( title );
+        $content_input.val( content );
+        $background_color_input.val( background_color );
+        $title_color_input.val( title_color );
+        $content_color_input.val( content_color );
+
+        sync_text_only_ui( $register_wrap );
+
+        $modal.fadeOut( 120 );
+
+        return false;
+
+    } );
+
+    // TEXT ONLY MODAL INPUT ENTER 방지 (폼 submit로 인한 닫힘 방지)
+    $( document ).on( 'keydown', '.goyo_popup_text_only_modal .text_only_title', function ( e ) {
+
+        if ( e.key === 'Enter' ) {
+            e.preventDefault();
+            return false;
+        }
 
     } );
 
@@ -1019,9 +1149,13 @@ function goyopopup_form_submit() {
             }
 
             if ( ! $( '[name="goyopopup[image]"]', $form ).val() ) {
+                var text_title = $.trim( $( '[name="goyopopup[options][text_title]"]', $form ).val() );
+                var text_content = $.trim( $( '[name="goyopopup[options][text_content]"]', $form ).val() );
 
-                alert( '기본 이미지를 선택해주세요.' );
-                return false;
+                if ( ! text_title && ! text_content ) {
+                    alert( '기본 이미지를 선택하거나 텍스트를 입력해주세요.' );
+                    return false;
+                }
 
             }
 
@@ -1339,6 +1473,7 @@ function goyopopup_show() {
     var is_mobile       = $container.hasClass( 'mobile' );
 
     $( '#goyo_popup_overlay, .goyo_popup_item', $container ).css( 'z-index', 99999 );
+    $overlay.stop( true, true ).fadeIn( 'fast' );
 
     if ( is_mobile ) { // START DEVICE MOBILE POPUP
 
@@ -1352,56 +1487,77 @@ function goyopopup_show() {
 
     }
 
+    function show_popup_item( $popup_item ) {
+        $popup_item.css( { 'position' : 'fixed' } );
+
+        // CENTER POPUP
+        if ( ! parseInt( $popup_item.css( 'left' ).replace( 'px', '' ) ) &&
+            ! parseInt( $popup_item.css( 'top' ).replace( 'px', '' ) ) ) {
+
+            $popup_item.css( {
+                'margin-top'  : - ( $popup_item.height() / 2 ) + 'px',
+                'margin-left' : - ( $popup_item.width() / 2 ) + 'px',
+                'top'         : '50%',
+                'left'        : '50%'
+            } );
+
+        }
+
+        // 모바일에서는 X축 중앙 + 상단 25% 위치를 고정한다.
+        if ( is_mobile ) {
+            var popup_half_width = $popup_item.outerWidth() / 2;
+
+            if ( $popup_item.hasClass( 'goyo_popup_item_text_only' ) ) {
+                $popup_item.css( {
+                    'top'         : '25%',
+                    'left'        : '5%',
+                    'margin-top'  : '0',
+                    'margin-left' : '0',
+                    'transform'   : 'none'
+                } );
+            } else {
+                $popup_item.css( {
+                    'top'         : '25%',
+                    'left'        : '50%',
+                    'margin-top'  : '0',
+                    'margin-left' : - popup_half_width + 'px',
+                    'transform'   : 'none'
+                } );
+            }
+        }
+
+        $popup_item.fadeIn( 'fast' );
+
+        if ( ! is_mobile ) {
+
+            // POPUP DRAG - jQuery UI
+            $popup_item.draggable( {
+                stop    : function ( event, ui ) {
+
+                            if ( ui.position ) {
+
+                                console.log( ui.position );
+
+                            }
+
+                        }
+            } );
+
+        }
+    }
+
     $( '.goyo_popup_item', $container ).each( function () {
 
         var $this = $( this );
+        var has_image = ( $this.find( 'img' ).length > 0 );
 
-        $this.imagesLoaded( function () {
-
-			$this.css( {
-					'position'    : 'fixed',
-			} );
-
-			// CENTER POPUP
-			if ( ! parseInt( $this.css( 'left' ).replace( 'px', '' ) ) &&
-				! parseInt( $this.css( 'top' ).replace( 'px', '' ) ) ) {
-
-				$this.css( {
-					'margin-top'  : - ( $this.height() / 2 ) + 'px',
-					'margin-left' : - ( $this.width() / 2 ) + 'px',
-					'top'         : '50%',
-					'left'        : '50%'
-				} );
-
-			}
-
-            // SHOW POPUP
-            if ( ! $overlay.is( ':visible' ) ) {
-
-                $overlay.fadeIn( 'fast' );
-
-            }
-
-            $this.fadeIn( 'fast' );
-
-            if ( ! is_mobile ) {
-
-                // POPUP DRAG - jQuery UI
-                $this.draggable( {
-                    stop    : function ( event, ui ) {
-
-                                if ( ui.position ) {
-
-                                    console.log( ui.position );
-
-                                }
-
-                            }
-                } );
-
-            }
-
-        } );
+        if ( has_image ) {
+            $this.imagesLoaded( function () {
+                show_popup_item( $this );
+            } );
+        } else {
+            show_popup_item( $this );
+        }
 
     } );
 

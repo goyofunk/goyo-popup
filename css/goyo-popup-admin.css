@@ -157,6 +157,30 @@ html.ios .goyo_popup_register_item .btn_img_delete:after {padding-bottom:2px;}
 .goyo_popup_register_img_add .btn_img_add span {width:100%;font-size:16px;color:#666;letter-spacing:-0.025em;position:absolute;left:50%;top:50%;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);margin: 0; display: block;}
 .goyo_popup_register_img_add .btn_img_add span:before {display:block;width:33px;height:33px;margin: 11px auto 10px;font-family:'goyo-font';font-size:33px;font-weight:normal;content:'\e904';}
 .goyo_popup_register_img {margin:0;}
+.goyo_popup_register_text_only_wrap {width:196px;margin-top:-10px;}
+.goyo_popup_register_text_only_wrap .goyo_popup_register_text_only_add {margin-bottom:0;}
+.goyo_popup_register_text_only_wrap .goyo_popup_register_text_only_add .goyo_popup_register_fig {width:196px;height:50px;padding-top:0;border:2px dashed #ddd;border-radius:5px;text-align:center;position:relative;cursor:pointer;}
+.goyo_popup_register_text_only_wrap .goyo_popup_register_text_only_add .btn_text_only_open {width:100%;height:100%;padding:0;background:none;border:none;display:block;cursor:pointer;position:absolute;left:0;top:0;}
+.goyo_popup_register_text_only_wrap .goyo_popup_register_text_only_add .btn_text_only_open span {width:100%;font-size:16px;color:#666;letter-spacing:-0.025em;position:absolute;left:50%;top:50%;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);margin:0;display:block;}
+.goyo_popup_register_text_only_wrap .goyo_popup_register_text_only_desc {display:none;margin-top:10px;padding:10px 12px;border:1px solid #eee;border-radius:5px;background:#fafafa;}
+.goyo_popup_register_text_only_wrap .goyo_popup_register_text_only_desc.active {display:block;}
+.goyo_popup_register_text_only_wrap .goyo_popup_register_text_only_desc strong {display:block;font-size:13px;color:#222;line-height:1.4;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.goyo_popup_register_text_only_wrap .goyo_popup_register_text_only_desc span {display:block;margin-top:3px;font-size:12px;color:#666;line-height:1.35;white-space:pre-wrap;word-break:break-word;}
+.goyo_popup_register_text_only_wrap .goyo_popup_register_text_only_actions {display:none;gap:8px;margin-top:10px;}
+.goyo_popup_register_text_only_wrap .goyo_popup_register_text_only_actions.active {display:flex;}
+.goyo_popup_register_text_only_wrap .goyo_popup_register_text_only_actions button {flex:1;height:36px;border:1px solid #ddd;border-radius:5px;background:#fff;font-size:13px;color:#444;cursor:pointer;}
+.goyo_popup_text_only_modal {position:absolute;left:0;top:0;width:100%;height:100%;display:none;background:rgba(0,0,0,0.45);z-index:99;}
+.goyo_popup_text_only_modal .goyo_popup_text_only_modal_inner {width:430px;max-width:calc(100% - 40px);margin:70px auto 0;padding:24px;background:#fff;border-radius:8px;box-sizing:border-box;}
+.goyo_popup_text_only_modal .goyo_popup_text_only_modal_inner h3 {margin:0 0 15px;font-size:18px;color:#222;}
+.goyo_popup_text_only_modal .goyo_popup_text_only_modal_inner .goyo_label {margin-bottom:12px;}
+.goyo_popup_text_only_modal .goyo_popup_text_only_modal_inner .goyo_label span {display:block;margin-bottom:8px;font-size:14px;color:#222;}
+.goyo_popup_text_only_modal .goyo_popup_text_only_modal_inner .text_only_content {height:auto;min-height:120px;line-height:1.5;padding:12px 16px;resize:vertical;}
+.goyo_popup_text_only_modal .goyo_popup_text_only_modal_color_row {display:flex;gap:10px;align-items:flex-start;}
+.goyo_popup_text_only_modal .goyo_popup_text_only_modal_color_row .goyo_label {flex:1;margin-bottom:0;}
+.goyo_popup_text_only_modal .goyo_popup_text_only_modal_color_row .goyo_form_field {height:44px;line-height:44px;}
+.goyo_popup_text_only_modal .goyo_popup_text_only_modal_btns {display:flex;justify-content:flex-end;gap:8px;margin-top:8px;}
+.goyo_popup_text_only_modal .goyo_popup_text_only_modal_btns button {min-width:72px;height:38px;border-radius:5px;border:1px solid #ddd;background:#fff;color:#222;cursor:pointer;}
+.goyo_popup_text_only_modal .goyo_popup_text_only_modal_btns .btn_text_only_save {background:#222;border-color:#222;color:#fff;}
 .goyo_popup_register_item_cont .desc {font-size:14px;color:#888;letter-spacing:-0.025em;margin:3px 0 15px;}
 .goyo_popup_register_item_cont .goyo_label_link {margin-bottom: 16px;}
 .goyo_popup_register_item_cont .goyo_label_link span { position:absolute; color:#888;}
@@ -164,6 +188,16 @@ html.ios .goyo_popup_register_item .btn_img_delete:after {padding-bottom:2px;}
 .goyo_popup_register_item_cont .goyo_label_link .url_clear {position: absolute;right: 0;top: 0;width: 15px;height: 15px;background: transparent;border: none;cursor: pointer;padding: 0;}
 .goyo_popup_register_item_cont .goyo_label_link .url_clear:before {content: "\e903";color: #666;font-size: 13px;font-family: 'goyo-font';-webkit-transition: color 200ms;transition: color 200ms;position: relative;top: 13px;right:13px;}
 .goyo_popup_register_setting {width: calc(100% - 301px); border-left:1px solid #eee;padding-left: 49px;}
+.goyo_popup_register_setting .white_space_setting {display:flex;align-items:flex-end;gap:12px;flex-wrap:nowrap;}
+.goyo_popup_register_setting .white_space_setting .goyo_label {flex:1;display:block;position:relative;}
+.goyo_popup_register_setting .white_space_setting .goyo_label span {display:block;font-size:15px;color:#222;letter-spacing:-0.025em;margin-bottom:14px;}
+.goyo_popup_register_setting .white_space_setting .goyo_label .goyo_form_field {padding:7px 40px 7px 16px;}
+.goyo_popup_register_setting .white_space_setting .goyo_label b {position:absolute;right:16px;bottom:16px;font-size:16px;font-weight:normal;color:#666;letter-spacing:-0.025em;}
+.goyo_popup_register_setting .popup_size_setting {display:flex;align-items:center;gap:12px;flex-wrap:nowrap;}
+.goyo_popup_register_setting .popup_size_setting .goyo_label {display:flex;align-items:center;gap:8px;flex:1;}
+.goyo_popup_register_setting .popup_size_setting .goyo_label span {display:inline-block;margin:0;min-width:28px;}
+.goyo_popup_register_setting .popup_size_setting .goyo_label .goyo_form_field {flex:1;padding:7px 12px;}
+.goyo_popup_register_setting .popup_size_setting .goyo_label b {position:static;display:inline-block;font-size:16px;font-weight:normal;color:#666;letter-spacing:-0.025em;}
 .goyo_popup_register_link {margin-bottom:42px;}
 .goyo_popup_register_link h3 {margin-bottom:6px;}
 .goyo_popup_register_page_exposure {margin-bottom:39px;}

@@ -28,11 +28,19 @@
                             $start_date = ( $is_always || ! $this->is_set( $item[ 'start_date' ] ) ? '' : date( 'Y-m-d H:i', strtotime( $item[ 'start_date' ] ) ) );
                             $end_date   = ( $is_always || ! $this->is_set( $item[ 'end_date' ] ) ? '' : date( 'Y-m-d H:i', strtotime( $item[ 'end_date' ] ) ) );
                             $image      = $this->get_image_src( $item[ 'image' ], 'medium' );
+                            $text_title = trim( $this->is_set( $item[ 'options' ][ 'text_title' ], '' ) );
+                            $text_content = trim( $this->is_set( $item[ 'options' ][ 'text_content' ], '' ) );
+                            $is_text_only = ( empty( $image ) && ( ! empty( $text_title ) || ! empty( $text_content ) ) );
+                            $text_background_color = $this->is_set( $item[ 'options' ][ 'text_background_color' ], '#00b593' );
                         ?>
 
                         <div class="goyo_popup_item" data-goyopopup-id="<?php echo $item[ 'id' ]; ?>">
                             <div class="goyo_popup_item_fig">
-                                <figure class="goyo_popup_item_img"><img src="<?php echo $image; ?>" alt=""></figure>
+                                <?php if ( $is_text_only ) : ?>
+                                    <figure class="goyo_popup_item_img goyo_popup_item_img_text_only" style="background-color: <?php echo esc_attr( $text_background_color ); ?>;"></figure>
+                                <?php else : ?>
+                                    <figure class="goyo_popup_item_img"><img src="<?php echo $image; ?>" alt=""></figure>
+                                <?php endif; ?>
                                 <div class="goyo_popup_item_util">
                                     <div class="goyo_popup_item_util_inner">
                                         <button type="button" class="btn_preview"><span>미리보기</span></button>
@@ -88,11 +96,19 @@
                                 $start_date = ( $is_always || ! $this->is_set( $item[ 'start_date' ] ) ? '' : date( 'Y-m-d H:i', strtotime( $item[ 'start_date' ] ) ) );
                                 $end_date   = ( $is_always || ! $this->is_set( $item[ 'end_date' ] ) ? '' : date( 'Y-m-d H:i', strtotime( $item[ 'end_date' ] ) ) );
                                 $image      = $this->get_image_src( $item[ 'image' ], 'medium' );
+                                $text_title = trim( $this->is_set( $item[ 'options' ][ 'text_title' ], '' ) );
+                                $text_content = trim( $this->is_set( $item[ 'options' ][ 'text_content' ], '' ) );
+                                $is_text_only = ( empty( $image ) && ( ! empty( $text_title ) || ! empty( $text_content ) ) );
+                                $text_background_color = $this->is_set( $item[ 'options' ][ 'text_background_color' ], '#00b593' );
                             ?>
 
                             <div class="goyo_popup_item" data-goyopopup-id="<?php echo $item[ 'id' ]; ?>">
                                 <div class="goyo_popup_item_fig">
-                                    <figure class="goyo_popup_item_img"><img src="<?php echo $image; ?>" alt=""></figure>
+                                    <?php if ( $is_text_only ) : ?>
+                                        <figure class="goyo_popup_item_img goyo_popup_item_img_text_only" style="background-color: <?php echo esc_attr( $text_background_color ); ?>;"></figure>
+                                    <?php else : ?>
+                                        <figure class="goyo_popup_item_img"><img src="<?php echo $image; ?>" alt=""></figure>
+                                    <?php endif; ?>
                                     <div class="goyo_popup_item_util">
                                         <div class="goyo_popup_item_util_inner">
                                             <button type="button" class="btn_preview"><span>미리보기</span></button>
@@ -139,12 +155,20 @@
                                 $start_date = ( $is_always || ! $this->is_set( $item[ 'start_date' ] ) ? '' : date( 'Y-m-d H:i', strtotime( $item[ 'start_date' ] ) ) );
                                 $end_date   = ( $is_always || ! $this->is_set( $item[ 'end_date' ] ) ? '' : date( 'Y-m-d H:i', strtotime( $item[ 'end_date' ] ) ) );
                                 $image      = $this->get_image_src( $item[ 'image' ], 'medium' );
+                                $text_title = trim( $this->is_set( $item[ 'options' ][ 'text_title' ], '' ) );
+                                $text_content = trim( $this->is_set( $item[ 'options' ][ 'text_content' ], '' ) );
+                                $is_text_only = ( empty( $image ) && ( ! empty( $text_title ) || ! empty( $text_content ) ) );
+                                $text_background_color = $this->is_set( $item[ 'options' ][ 'text_background_color' ], '#00b593' );
                                 $is_end     = ( ! $is_always && $item[ 'end_date' ] < $this->now() );
                             ?>
 
                             <div class="goyo_popup_item term_end_item" data-goyopopup-id="<?php echo $item[ 'id' ]; ?>">
                                 <div class="goyo_popup_item_fig">
-                                    <figure class="goyo_popup_item_img"><img src="<?php echo $image; ?>" alt=""></figure>
+                                    <?php if ( $is_text_only ) : ?>
+                                        <figure class="goyo_popup_item_img goyo_popup_item_img_text_only" style="background-color: <?php echo esc_attr( $text_background_color ); ?>;"></figure>
+                                    <?php else : ?>
+                                        <figure class="goyo_popup_item_img"><img src="<?php echo $image; ?>" alt=""></figure>
+                                    <?php endif; ?>
                                     <div class="goyo_popup_item_util">
                                         <div class="goyo_popup_item_util_inner">
                                             <button type="button" class="btn_preview"><span>미리보기</span></button>

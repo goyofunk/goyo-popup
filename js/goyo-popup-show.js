@@ -191,23 +191,21 @@ jQuery( function ( $ ) {
 
                         // Overlapping positioning for mobile
                         var $allPopups = $( '.goyo_popup_item' );
-                        var popupWidth = ( $( window ).width() <= 420 ) ? 300 : 300;
-                        var popupHeight = ( $( window ).width() <= 420 ) ? 383: 383;
                         var overlapX = 20;
                         var overlapY = 20;
                         
                         // Add overlapping class
                         $allPopups.addClass( 'overlapping' );
-                        
-                        // Calculate center position
-                        var centerX = ( $( window ).width() - popupWidth ) / 2;
-                        var centerY = ( $( window ).height() - popupHeight ) / 2;
-                        
+
                         // Position each popup with overlap
                         $allPopups.each( function ( index ) {
                             var $popup = $( this );
                             var offsetX = index * overlapX;
                             var offsetY = index * overlapY;
+                            var popupWidth = getPopupWidth( $popup, true );
+                            var popupHeight = getPopupHeight( $popup, true );
+                            var centerX = ( $( window ).width() - popupWidth ) / 2;
+                            var centerY = ( $( window ).height() - popupHeight ) / 2;
                             
                             $popup.css( {
                                 'position': 'fixed',
@@ -224,28 +222,43 @@ jQuery( function ( $ ) {
 
                         $( '.goyo_popup_item' ).each( function () {
                             var $this = $( this );
-                            var popupWidth = ( $( window ).width() <= 420 ) ? 300 : 300;
-                            var popupHeight = ( $( window ).width() <= 420 ) ? 383 : 383;
 
-                            $this.find( 'img' ).on( 'load', function () {
-                                // Set popup size for small screens
+                            function renderSingleMobilePopup() {
+                                var is_text_only = $this.hasClass( 'goyo_popup_item_text_only' );
+                                var viewport_width = $( window ).width();
+                                var popup_width = getPopupWidth( $this, true );
+                                var popup_height = getPopupHeight( $this, true );
+                                var max_width = Math.floor( viewport_width * 0.9 );
+
+                                if ( is_text_only ) {
+                                    popup_width = max_width;
+                                } else {
+                                    popup_width = Math.min( popup_width, max_width );
+                                }
+
                                 $this.css( {
-                                    'width': popupWidth + 'px',
-                                    'height': popupHeight + 'px'
-                                } );
-                                
-                                $( '#goyo_popup_playground' ).css( {
-                                    'margin-left': - ( popupWidth / 2 ) + 'px',
-                                    'left': '50%'
+                                    'position': 'fixed',
+                                    'top': '25%',
+                                    'left': ( is_text_only ? '5%' : '50%' ),
+                                    'margin-left': ( is_text_only ? '0' : - ( popup_width / 2 ) + 'px' ),
+                                    'width': popup_width + 'px',
+                                    'height': ( is_text_only ? 'auto' : popup_height + 'px' )
                                 } );
 
-                                // Show Popup
                                 if ( ! $overlay.is( ':visible' ) ) {
                                     $overlay.fadeIn( 'fast' );
                                 }
 
                                 $this.fadeIn( 'fast' );
-                            } );
+                            }
+
+                            if ( $this.find( 'img' ).length > 0 ) {
+                                $this.imagesLoaded( function () {
+                                    renderSingleMobilePopup();
+                                } );
+                            } else {
+                                renderSingleMobilePopup();
+                            }
                         } );
                     }
 
@@ -341,6 +354,32 @@ jQuery( function ( $ ) {
             } );
 
         }
+    }
+
+    function getPopupWidth( $popup, is_mobile ) {
+        var popupWidth = parseInt( $popup.data( 'popup-width' ), 10 );
+        if ( popupWidth > 0 ) {
+            return popupWidth;
+        }
+
+        if ( is_mobile ) {
+            return 300;
+        }
+
+        return $popup.outerWidth( true );
+    }
+
+    function getPopupHeight( $popup, is_mobile ) {
+        var popupHeight = parseInt( $popup.data( 'popup-height' ), 10 );
+        if ( popupHeight > 0 ) {
+            return popupHeight;
+        }
+
+        if ( is_mobile ) {
+            return 383;
+        }
+
+        return $popup.outerHeight( true );
     }
 
     window.GOYO_Bd_UX_POPUP.init();

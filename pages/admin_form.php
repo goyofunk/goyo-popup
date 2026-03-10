@@ -7,6 +7,11 @@
         <input type="hidden" name="action" value="goyopopup_action" />
         <input type="hidden" name="goyopopup[image]" value="<?php echo $this->is_set( $goyopopup[ 'image' ] ); ?>" />
         <input type="hidden" name="goyopopup[letina]" value="<?php echo $this->is_set( $goyopopup[ 'letina' ] ); ?>" />
+        <input type="hidden" name="goyopopup[options][text_title]" value="<?php echo esc_attr( $this->is_set( $goyopopup[ 'options' ][ 'text_title' ] ) ); ?>" />
+        <input type="hidden" name="goyopopup[options][text_content]" value="<?php echo esc_attr( $this->is_set( $goyopopup[ 'options' ][ 'text_content' ] ) ); ?>" />
+        <input type="hidden" name="goyopopup[options][text_background_color]" value="<?php echo esc_attr( $this->is_set( $goyopopup[ 'options' ][ 'text_background_color' ], '#00b593' ) ); ?>" />
+        <input type="hidden" name="goyopopup[options][text_title_color]" value="<?php echo esc_attr( $this->is_set( $goyopopup[ 'options' ][ 'text_title_color' ], '#ffffff' ) ); ?>" />
+        <input type="hidden" name="goyopopup[options][text_content_color]" value="<?php echo esc_attr( $this->is_set( $goyopopup[ 'options' ][ 'text_content_color' ], '#ffffff' ) ); ?>" />
         <input type="hidden" name="goyopopup[id]" value="<?php echo $this->is_set( $goyopopup[ 'id' ] ); ?>" />
 
         <div class="goyo_popup_register_head">
@@ -44,7 +49,7 @@
 
                     <div class="goyo_popup_register_item goyo_popup_register_img_add required">
                         <h3>기본 이미지 등록</h3>
-                        <p>350 x 400px 권장</p>
+                    
                         <div class="goyo_popup_register_fig">
                             <button type="button" class="btn_img_add"><span>이미지 추가</span></button>
                         </div><!-- .goyo_popup_register_fig -->
@@ -82,6 +87,32 @@
                     </div><!-- .goyo_popup_register_item -->
 
                 <?php endif; ?>
+
+                <?php
+                    $text_title = trim( $this->is_set( $goyopopup[ 'options' ][ 'text_title' ], '' ) );
+                    $text_content = trim( $this->is_set( $goyopopup[ 'options' ][ 'text_content' ], '' ) );
+                    $has_text_only = ( ! empty( $text_title ) || ! empty( $text_content ) );
+                ?>
+                <div class="goyo_popup_register_text_only_wrap">
+                    <div class="goyo_popup_register_item goyo_popup_register_text_only_add">
+                        <div class="goyo_popup_register_fig">
+                            <button type="button" class="btn_text_only_open"><span>텍스트만 넣기</span></button>
+                        </div>
+                    </div>
+                    <p class="goyo_popup_register_text_only_desc <?php echo ( $has_text_only ? 'active' : '' ); ?>">
+                        <?php if ( $has_text_only ) : ?>
+                            <strong><?php echo ( ! empty( $text_title ) ? $text_title : '제목 없음' ); ?></strong>
+                            <span><?php echo ( ! empty( $text_content ) ? $text_content : '내용 없음' ); ?></span>
+                        <?php else : ?>
+                            <strong></strong>
+                            <span></span>
+                        <?php endif; ?>
+                    </p>
+                    <div class="goyo_popup_register_text_only_actions <?php echo ( $has_text_only ? 'active' : '' ); ?>">
+                        <button type="button" class="btn_text_only_edit">수정</button>
+                        <button type="button" class="btn_text_only_delete">삭제</button>
+                    </div>
+                </div><!-- .goyo_popup_register_text_only_wrap -->
             </div><!-- .goyo_popup_register_img_wrap -->
 
             <div class="goyo_popup_register_setting">
@@ -93,6 +124,25 @@
                             <div class="switch"></div>
                         </label>
                         <span class="switch_label_txt">노출 활성화</span>
+                    </div><!-- .goyo_popup_register_item_cont -->
+                </div><!-- .goyo_popup_register_item -->
+
+                <div class="goyo_popup_register_item">
+                    <h3>팝업 사이즈</h3>
+                    <div class="goyo_popup_register_item_cont">
+                     
+                        <div class="white_space_setting popup_size_setting">
+                            <label class="goyo_label">
+                                <span>가로</span>
+                                <input type="number" name="goyopopup[options][width]" class="goyo_form_field" min="0" step="1" placeholder="0" value="<?php printf( '%d', $this->is_set( $goyopopup[ 'options' ][ 'width' ] ) ); ?>" />
+                                <b>px</b>
+                            </label>
+                            <label class="goyo_label">
+                                <span>세로</span>
+                                <input type="number" name="goyopopup[options][height]" class="goyo_form_field" min="0" step="1" placeholder="0" value="<?php printf( '%d', $this->is_set( $goyopopup[ 'options' ][ 'height' ] ) ); ?>" />
+                                <b>px</b>
+                            </label>
+                        </div><!-- .white_space_setting -->
                     </div><!-- .goyo_popup_register_item_cont -->
                 </div><!-- .goyo_popup_register_item -->
 
@@ -138,6 +188,8 @@
                         <label class="goyo_icheck_label"><input type="checkbox" name="goyopopup[target]" class="goyo_icheck" value="Y" <?php checked( $this->is_set( $goyopopup[ 'target' ], 'Y' ), 'Y' ); ?> /><span>새창으로 링크 열기</span></label>
                     </div><!-- .goyo_popup_register_item_cont -->
                 </div><!-- .goyo_popup_register_item -->
+
+
 
                 <div class="goyo_popup_register_item goyo_popup_register_page_exposure" style="display: none;">
                     <h3>팝업을 특정페이지에 노출</h3>
@@ -227,6 +279,38 @@
             <button class="goyo_popup_btn goyo_popup_btn_save"><span>저장하기</span></button>
         </div><!-- .goyo_popup_register_content -->
     </form>
+
+    <div class="goyo_popup_text_only_modal" style="display:none;">
+        <div class="goyo_popup_text_only_modal_inner">
+            <h3>텍스트 팝업 입력</h3>
+            <label class="goyo_label">
+                <span>제목</span>
+                <input type="text" class="goyo_form_field text_only_title" maxlength="100" placeholder="제목을 입력하세요." />
+            </label>
+            <label class="goyo_label">
+                <span>내용</span>
+                <textarea class="goyo_form_field text_only_content" rows="5" maxlength="1000" placeholder="내용을 입력하세요."></textarea>
+            </label>
+            <div class="goyo_popup_text_only_modal_color_row">
+                <label class="goyo_label">
+                    <span>배경색</span>
+                    <input type="text" class="goyo_form_field colorpicker text_only_background_color" value="#00b593" />
+                </label>
+                <label class="goyo_label">
+                    <span>제목색</span>
+                    <input type="text" class="goyo_form_field colorpicker text_only_title_color" value="#ffffff" />
+                </label>
+                <label class="goyo_label">
+                    <span>내용색</span>
+                    <input type="text" class="goyo_form_field colorpicker text_only_content_color" value="#ffffff" />
+                </label>
+            </div>
+            <div class="goyo_popup_text_only_modal_btns">
+                <button type="button" class="btn_text_only_cancel">취소</button>
+                <button type="button" class="btn_text_only_save">저장</button>
+            </div>
+        </div>
+    </div><!-- .goyo_popup_text_only_modal -->
 </div>
 <!-- //새 팝업 등록하기 -->
 
