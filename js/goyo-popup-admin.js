@@ -307,7 +307,9 @@ function switch_init() {
  * @author STUDIO-GOYO (SUMI, 201)
  */
 function click_button() {
-    var DEFAULT_TEXT_BACKGROUND_COLOR = '#00b593';
+    var DEFAULT_TEXT_BACKGROUND_COLOR = '#667FFF';
+    var DEFAULT_TEXT_BORDER_COLOR = '#A2DBFF';
+    var DEFAULT_TEXT_BORDER_WIDTH = 10;
     var DEFAULT_TEXT_TITLE_COLOR = '#ffffff';
     var DEFAULT_TEXT_CONTENT_COLOR = '#ffffff';
 
@@ -434,6 +436,9 @@ function click_button() {
         var title = $register_wrap.find( '[name="goyopopup[options][text_title]"]' ).val() || '';
         var content = $register_wrap.find( '[name="goyopopup[options][text_content]"]' ).val() || '';
         var background_color = $register_wrap.find( '[name="goyopopup[options][text_background_color]"]' ).val() || DEFAULT_TEXT_BACKGROUND_COLOR;
+        var border_color = $register_wrap.find( '[name="goyopopup[options][text_border_color]"]' ).val() || DEFAULT_TEXT_BORDER_COLOR;
+        var border_width = parseInt( $register_wrap.find( '[name="goyopopup[options][text_border_width]"]' ).val(), 10 );
+        border_width = ( isNaN( border_width ) || border_width < 0 ) ? DEFAULT_TEXT_BORDER_WIDTH : border_width;
         var title_color = $register_wrap.find( '[name="goyopopup[options][text_title_color]"]' ).val() || DEFAULT_TEXT_TITLE_COLOR;
         var content_color = $register_wrap.find( '[name="goyopopup[options][text_content_color]"]' ).val() || DEFAULT_TEXT_CONTENT_COLOR;
         var has_minicolors = ( typeof $.fn.minicolors !== 'undefined' );
@@ -441,11 +446,14 @@ function click_button() {
         $modal.find( '.text_only_title' ).val( title );
         $modal.find( '.text_only_content' ).val( content );
         $modal.find( '.text_only_background_color' ).val( background_color );
+        $modal.find( '.text_only_border_color' ).val( border_color );
+        $modal.find( '.text_only_border_width' ).val( border_width );
         $modal.find( '.text_only_title_color' ).val( title_color );
         $modal.find( '.text_only_content_color' ).val( content_color );
 
         if ( has_minicolors ) {
             $modal.find( '.text_only_background_color' ).minicolors( 'value', background_color );
+            $modal.find( '.text_only_border_color' ).minicolors( 'value', border_color );
             $modal.find( '.text_only_title_color' ).minicolors( 'value', title_color );
             $modal.find( '.text_only_content_color' ).minicolors( 'value', content_color );
         }
@@ -486,6 +494,8 @@ function click_button() {
         $register_wrap.find( '[name="goyopopup[options][text_title]"]' ).val( '' );
         $register_wrap.find( '[name="goyopopup[options][text_content]"]' ).val( '' );
         $register_wrap.find( '[name="goyopopup[options][text_background_color]"]' ).val( DEFAULT_TEXT_BACKGROUND_COLOR );
+        $register_wrap.find( '[name="goyopopup[options][text_border_color]"]' ).val( DEFAULT_TEXT_BORDER_COLOR );
+        $register_wrap.find( '[name="goyopopup[options][text_border_width]"]' ).val( DEFAULT_TEXT_BORDER_WIDTH );
         $register_wrap.find( '[name="goyopopup[options][text_title_color]"]' ).val( DEFAULT_TEXT_TITLE_COLOR );
         $register_wrap.find( '[name="goyopopup[options][text_content_color]"]' ).val( DEFAULT_TEXT_CONTENT_COLOR );
 
@@ -503,11 +513,16 @@ function click_button() {
         var title = $.trim( $modal.find( '.text_only_title' ).val() );
         var content = $.trim( $modal.find( '.text_only_content' ).val() );
         var background_color = $.trim( $modal.find( '.text_only_background_color' ).val() ) || DEFAULT_TEXT_BACKGROUND_COLOR;
+        var border_color = $.trim( $modal.find( '.text_only_border_color' ).val() ) || DEFAULT_TEXT_BORDER_COLOR;
+        var border_width = parseInt( $.trim( $modal.find( '.text_only_border_width' ).val() ), 10 );
+        border_width = ( isNaN( border_width ) || border_width < 0 ) ? DEFAULT_TEXT_BORDER_WIDTH : border_width;
         var title_color = $.trim( $modal.find( '.text_only_title_color' ).val() ) || DEFAULT_TEXT_TITLE_COLOR;
         var content_color = $.trim( $modal.find( '.text_only_content_color' ).val() ) || DEFAULT_TEXT_CONTENT_COLOR;
         var $title_input = $register_wrap.find( '[name="goyopopup[options][text_title]"]' );
         var $content_input = $register_wrap.find( '[name="goyopopup[options][text_content]"]' );
         var $background_color_input = $register_wrap.find( '[name="goyopopup[options][text_background_color]"]' );
+        var $border_color_input = $register_wrap.find( '[name="goyopopup[options][text_border_color]"]' );
+        var $border_width_input = $register_wrap.find( '[name="goyopopup[options][text_border_width]"]' );
         var $title_color_input = $register_wrap.find( '[name="goyopopup[options][text_title_color]"]' );
         var $content_color_input = $register_wrap.find( '[name="goyopopup[options][text_content_color]"]' );
 
@@ -519,6 +534,8 @@ function click_button() {
         $title_input.val( title );
         $content_input.val( content );
         $background_color_input.val( background_color );
+        $border_color_input.val( border_color );
+        $border_width_input.val( border_width );
         $title_color_input.val( title_color );
         $content_color_input.val( content_color );
 

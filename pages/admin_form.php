@@ -9,7 +9,9 @@
         <input type="hidden" name="goyopopup[letina]" value="<?php echo $this->is_set( $goyopopup[ 'letina' ] ); ?>" />
         <input type="hidden" name="goyopopup[options][text_title]" value="<?php echo esc_attr( $this->is_set( $goyopopup[ 'options' ][ 'text_title' ] ) ); ?>" />
         <input type="hidden" name="goyopopup[options][text_content]" value="<?php echo esc_attr( $this->is_set( $goyopopup[ 'options' ][ 'text_content' ] ) ); ?>" />
-        <input type="hidden" name="goyopopup[options][text_background_color]" value="<?php echo esc_attr( $this->is_set( $goyopopup[ 'options' ][ 'text_background_color' ], '#00b593' ) ); ?>" />
+        <input type="hidden" name="goyopopup[options][text_background_color]" value="<?php echo esc_attr( $this->is_set( $goyopopup[ 'options' ][ 'text_background_color' ], '#667FFF' ) ); ?>" />
+        <input type="hidden" name="goyopopup[options][text_border_color]" value="<?php echo esc_attr( $this->is_set( $goyopopup[ 'options' ][ 'text_border_color' ], '#A2DBFF' ) ); ?>" />
+        <input type="hidden" name="goyopopup[options][text_border_width]" value="<?php echo esc_attr( $this->is_set( $goyopopup[ 'options' ][ 'text_border_width' ], 10 ) ); ?>" />
         <input type="hidden" name="goyopopup[options][text_title_color]" value="<?php echo esc_attr( $this->is_set( $goyopopup[ 'options' ][ 'text_title_color' ], '#ffffff' ) ); ?>" />
         <input type="hidden" name="goyopopup[options][text_content_color]" value="<?php echo esc_attr( $this->is_set( $goyopopup[ 'options' ][ 'text_content_color' ], '#ffffff' ) ); ?>" />
         <input type="hidden" name="goyopopup[id]" value="<?php echo $this->is_set( $goyopopup[ 'id' ] ); ?>" />
@@ -294,7 +296,15 @@
             <div class="goyo_popup_text_only_modal_color_row">
                 <label class="goyo_label">
                     <span>배경색</span>
-                    <input type="text" class="goyo_form_field colorpicker text_only_background_color" value="#00b593" />
+                    <input type="text" class="goyo_form_field colorpicker text_only_background_color" value="#667FFF" />
+                </label>
+                <label class="goyo_label">
+                    <span>보더색</span>
+                    <input type="text" class="goyo_form_field colorpicker text_only_border_color" value="#A2DBFF" />
+                </label>
+                <label class="goyo_label">
+                    <span>보더폭</span>
+                    <input type="number" class="goyo_form_field text_only_border_width" min="0" step="1" value="10" />
                 </label>
                 <label class="goyo_label">
                     <span>제목색</span>

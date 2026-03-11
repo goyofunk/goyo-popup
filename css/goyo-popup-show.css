@@ -51,9 +51,9 @@
 #goyo_popup_container .goyo_popup_item {position: relative;z-index: 100010;line-height: 0; }
 #goyo_popup_container .goyo_popup_item_content {position: relative;}
 #goyo_popup_container .goyo_popup_item_text_only {line-height:1.4;}
-#goyo_popup_container .goyo_popup_text_only_box {display:block;width:300px;min-height:220px;padding:44px 36px;background:#00b593;border-radius:4px;box-sizing:border-box;}
+#goyo_popup_container .goyo_popup_text_only_box {display:block;width:300px;min-height:220px;padding:44px 36px;background:#667FFF;border:10px solid #A2DBFF;border-radius:0px;box-sizing:border-box;}
 #goyo_popup_container .goyo_popup_text_only_box h4 {margin:0 0 20px;font-size:clamp(20px, 2.5vw, 26px);line-height:1.42;color:#fff;font-weight:600;word-break:break-word;}
-#goyo_popup_container .goyo_popup_text_only_box p {margin:0;font-size:clamp(15px, 1.5vw, 17px);line-height:1.6;color:#fff;white-space:pre-wrap;word-break:break-word;}
+#goyo_popup_container .goyo_popup_text_only_box p {margin:0;font-size:clamp(14px, 1.5vw, 16px);line-height:1.6;color:#fff;white-space:pre-wrap;word-break:break-word;}
 #goyo_popup_container .goyo_popup_item_content a img {cursor: pointer;}
 #goyo_popup_container .goyo_popup_controller {width: 100%;position: relative;font-size: 0;z-index: 10;}
 #goyo_popup_container .goyo_popup_notoday {display: inline-block;font-weight: normal;}

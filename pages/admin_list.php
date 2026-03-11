@@ -31,7 +31,7 @@
                             $text_title = trim( $this->is_set( $item[ 'options' ][ 'text_title' ], '' ) );
                             $text_content = trim( $this->is_set( $item[ 'options' ][ 'text_content' ], '' ) );
                             $is_text_only = ( empty( $image ) && ( ! empty( $text_title ) || ! empty( $text_content ) ) );
-                            $text_background_color = $this->is_set( $item[ 'options' ][ 'text_background_color' ], '#00b593' );
+                            $text_background_color = $this->is_set( $item[ 'options' ][ 'text_background_color' ], '#667FFF' );
                         ?>
 
                         <div class="goyo_popup_item" data-goyopopup-id="<?php echo $item[ 'id' ]; ?>">
@@ -99,7 +99,7 @@
                                 $text_title = trim( $this->is_set( $item[ 'options' ][ 'text_title' ], '' ) );
                                 $text_content = trim( $this->is_set( $item[ 'options' ][ 'text_content' ], '' ) );
                                 $is_text_only = ( empty( $image ) && ( ! empty( $text_title ) || ! empty( $text_content ) ) );
-                                $text_background_color = $this->is_set( $item[ 'options' ][ 'text_background_color' ], '#00b593' );
+                                $text_background_color = $this->is_set( $item[ 'options' ][ 'text_background_color' ], '#667FFF' );
                             ?>
 
                             <div class="goyo_popup_item" data-goyopopup-id="<?php echo $item[ 'id' ]; ?>">
@@ -158,7 +158,7 @@
                                 $text_title = trim( $this->is_set( $item[ 'options' ][ 'text_title' ], '' ) );
                                 $text_content = trim( $this->is_set( $item[ 'options' ][ 'text_content' ], '' ) );
                                 $is_text_only = ( empty( $image ) && ( ! empty( $text_title ) || ! empty( $text_content ) ) );
-                                $text_background_color = $this->is_set( $item[ 'options' ][ 'text_background_color' ], '#00b593' );
+                                $text_background_color = $this->is_set( $item[ 'options' ][ 'text_background_color' ], '#667FFF' );
                                 $is_end     = ( ! $is_always && $item[ 'end_date' ] < $this->now() );
                             ?>
 

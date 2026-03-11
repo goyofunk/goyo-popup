@@ -32,10 +32,15 @@
                 $target     = ( $this->is_set( $popup[ 'target' ], 'Y' ) == 'Y' ? 'target="_blank" rel="noopener noreferrer"' : '' );
                 $text_title = trim( $this->is_set( $popup[ 'options' ][ 'text_title' ], '' ) );
                 $text_content = trim( $this->is_set( $popup[ 'options' ][ 'text_content' ], '' ) );
-                $text_background_color = $this->is_set( $popup[ 'options' ][ 'text_background_color' ], '#00b593' );
+                $text_background_color = $this->is_set( $popup[ 'options' ][ 'text_background_color' ], '#667FFF' );
+                $text_border_color = $this->is_set( $popup[ 'options' ][ 'text_border_color' ], '#A2DBFF' );
+                $text_border_width = intVal( $this->is_set( $popup[ 'options' ][ 'text_border_width' ], 10 ) );
+                if ( $text_border_width < 0 ) {
+                    $text_border_width = 0;
+                }
                 $text_title_color = $this->is_set( $popup[ 'options' ][ 'text_title_color' ], '#ffffff' );
                 $text_content_color = $this->is_set( $popup[ 'options' ][ 'text_content_color' ], '#ffffff' );
-                $text_box_style_attr = 'style="background:' . $text_background_color . ( count( $image_style ) > 0 ? ';' . implode( ';', $image_style ) : '' ) . '"';
+                $text_box_style_attr = 'style="background:' . $text_background_color . ';border:' . $text_border_width . 'px solid ' . $text_border_color . ( count( $image_style ) > 0 ? ';' . implode( ';', $image_style ) : '' ) . '"';
                 $text_title_style_attr = 'style="color:' . $text_title_color . ';"';
                 $text_content_style_attr = 'style="color:' . $text_content_color . ';"';
                 $is_text_only = ( empty( $image_src ) && ( ! empty( $text_title ) || ! empty( $text_content ) ) );
