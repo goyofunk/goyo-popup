@@ -805,14 +805,22 @@ function click_button() {
  */
 function icheck_init() {
 
-    $( '.goyo_icheck' ).iCheck( {
-        checkboxClass   : 'icheckbox_minimal',
-        radioClass      : 'iradio_minimal'
+    if ( typeof $.fn.iCheck === 'undefined' ) {
+        return;
+    }
+
+    $( '.goyo_icheck' ).each( function () {
+        var $el = $( this );
+        if ( $el.parent().is( '[class*="icheckbox"], [class*="iradio"]' ) ) {
+            return;
+        }
+        $el.iCheck( {
+            checkboxClass   : 'icheckbox_minimal',
+            radioClass      : 'iradio_minimal'
+        } );
     } );
 
 }
-
-
 
 /**
  * ACCORDION
@@ -868,11 +876,29 @@ function accordion_list() {
  */
 function range_handle() {
 
+    var $slider = $( '#range_overlay' );
+
+    if ( ! $slider.length ) {
+        return;
+    }
+
+    if ( typeof $slider.slider !== 'function' ) {
+        return;
+    }
+
+    if ( $slider.hasClass( 'ui-slider' ) ) {
+        try {
+            $slider.slider( 'destroy' );
+        } catch ( e ) {
+            return;
+        }
+    }
+
     var $handle = $( '#range_overlay_handle' );
     var $wrap   = $handle.closest( '.range_overlay_wrap' );
     var $target = $( 'input:hidden', $wrap );
 
-    $( '#range_overlay' ).slider( {
+    $slider.slider( {
       range     : 'min',
       value     : parseInt( $target.val() ) ? parseInt( $target.val() ) : 50,
       min       : 0,
@@ -1014,11 +1040,17 @@ function match_height() {
  */
 function color_picker() {
 
-    if ( $( '.colorpicker' ).length > 0 && typeof $.fn.minicolors !== 'undefined' ) {
-
-        $( '.colorpicker' ).minicolors( { inline: false } );
-
+    if ( $( '.colorpicker' ).length === 0 || typeof $.fn.minicolors === 'undefined' ) {
+        return;
     }
+
+    $( '.colorpicker' ).each( function () {
+        var $el = $( this );
+        if ( $el.closest( '.minicolors' ).length ) {
+            return;
+        }
+        $el.minicolors( { inline: false } );
+    } );
 
 }
 
@@ -1031,12 +1063,22 @@ function color_picker() {
  */
 function datetime_picker() {
 
-    if ( $( 'input.datetime_picker' ).length > 0 && typeof $.fn.datetimepicker !== 'undefined' ) {
+    if ( typeof $.fn.datetimepicker === 'undefined' ) {
+        return;
+    }
 
-        var $start_date = $( 'input.datetime_picker[name="goyopopup[start_date]"]' );
-        var $end_date   = $( 'input.datetime_picker[name="goyopopup[end_date]"]' );
+    var $start_date = $( 'input.datetime_picker[name="goyopopup[start_date]"]' );
+    var $end_date   = $( 'input.datetime_picker[name="goyopopup[end_date]"]' );
 
-        $start_date.datetimepicker( {
+    if ( ! $start_date.length || ! $end_date.length ) {
+        return;
+    }
+
+    if ( $start_date.hasClass( 'hasDatepicker' ) || $end_date.hasClass( 'hasDatepicker' ) ) {
+        return;
+    }
+
+    $start_date.datetimepicker( {
             controlType     : 'select',
             showButtonPanel : false,
             oneLine         : true,
@@ -1109,8 +1151,6 @@ function datetime_picker() {
 
         }
 
-    }
-
 }
 
 
@@ -1150,19 +1190,16 @@ function goyopopup_form_submit() {
         try {
 
             var $form = $( this );
-            var data  = JSON.parse( $form.serializeJSON() );
+            var postData = $form.serialize();
+            var $startIn = $( 'input[name="goyopopup[start_date]"]', $form );
+            var $endIn = $( 'input[name="goyopopup[end_date]"]', $form );
 
-            if ( $( 'input[name="goyopopup[start_date]"]', $form ).prop( 'disabled' ) && $( 'input[name="goyopopup[start_date]"]', $form ).val() ) {
-
-                data.goyopopup.start_date = $( 'input[name="goyopopup[start_date]"]', $form ).val();
-
+            if ( $startIn.prop( 'disabled' ) && $startIn.val() ) {
+                postData += ( postData.length ? '&' : '' ) + encodeURIComponent( 'goyopopup[start_date]' ) + '=' + encodeURIComponent( $startIn.val() );
             }
 
-
-            if ( $( 'input[name="goyopopup[end_date]"]', $form ).prop( 'disabled' ) && $( 'input[name="goyopopup[end_date]"]', $form ).val() ) {
-
-                data.goyopopup.end_date = $( 'input[name="goyopopup[end_date]"]', $form ).val();
-
+            if ( $endIn.prop( 'disabled' ) && $endIn.val() ) {
+                postData += ( postData.length ? '&' : '' ) + encodeURIComponent( 'goyopopup[end_date]' ) + '=' + encodeURIComponent( $endIn.val() );
             }
 
             if ( ! $( '[name="goyopopup[image]"]', $form ).val() ) {
@@ -1177,48 +1214,39 @@ function goyopopup_form_submit() {
             }
 
             if ( $( '[name="goyopopup[platform]"]:checked', $form ).length == 0 ) {
-
                 alert( '팝업 노출 위치를 선택해주세요.' );
                 return false;
-
             }
 
             if ( $( '[name="goyopopup[always_flag]"]:checked', $form ).length == 0 ) {
-
                 if ( ! $( '[name="goyopopup[start_date]"]', $form ).val() || ! $( '[name="goyopopup[end_date]"]', $form ).val() ) {
-
                     alert( '팝업 게시기간을 설정해주세요.' );
                     return false;
-
                 }
-
             }
-
 
             if ( confirm( '팝업을 저장하시겠습니까?' ) ) {
 
-                $.post( ajaxurl, data, function ( res ) {
+                $.ajax( {
+                    url: ajaxurl,
+                    type: 'POST',
+                    data: postData,
+                    dataType: 'json',
+                    success: function ( res ) {
 
-                    if ( res.success ) {
-
-                        $.get( location.href, function ( res ) {
-
-                            var $content = $( res ).find( '.goyo_popup_contents' );
-
-                            $( '.goyo_popup_contents' ).replaceWith( $content );
-
-                            alert( '저장되었습니다.' );
-
+                        if ( res && res.success ) {
                             $.magnificPopup.close();
+                            alert( '저장되었습니다.' );
+                            window.location.reload();
+                            return;
+                        }
 
-                        } );
+                        alert( ( res && res.data ) ? res.data : '저장에 실패했습니다.' );
 
-                    } else {
-
-                        alert( res.data );
-
+                    },
+                    error: function () {
+                        alert( '저장 요청 처리 중 오류가 발생했습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.' );
                     }
-
                 } );
 
             }
@@ -1239,22 +1267,24 @@ function goyopopup_form_submit() {
         try {
 
             var $form   = $( this );
-            var data    = $form.serializeObject();
+            var postCfg = $form.serialize();
 
             if ( confirm( '설정을 저장하시겠습니까?' ) ) {
-
-                $.post( ajaxurl, data, function ( res ) {
-
-                    if ( res.success ) {
-
-                        alert( '설정이 저장되었습니다' );
-
-                    } else {
-
-                        alert( res.data );
-
+                $.ajax( {
+                    url: ajaxurl,
+                    type: 'POST',
+                    data: postCfg,
+                    dataType: 'json',
+                    success: function ( res ) {
+                        if ( res && res.success ) {
+                            alert( '설정이 저장되었습니다' );
+                        } else {
+                            alert( ( res && res.data ) ? res.data : '저장에 실패했습니다.' );
+                        }
+                    },
+                    error: function () {
+                        alert( '저장 요청 처리 중 오류가 발생했습니다.' );
                     }
-
                 } );
 
             }
@@ -1280,6 +1310,17 @@ function goyopopup_form_submit() {
  * @author STUDIO-GOYO (201)
  */
 function sortable_handle() {
+
+    $( '.goyo_popup_item_wrap' ).each( function () {
+        var $w = $( this );
+        if ( $w.data( 'ui-sortable' ) ) {
+            try {
+                $w.sortable( 'destroy' );
+            } catch ( e ) {
+                return;
+            }
+        }
+    } );
 
     $( '.goyo_popup_item_wrap' ).sortable( {
         items       : '.goyo_popup_item:not(.add_button)',
@@ -1395,7 +1436,12 @@ function sortable_handle() {
 
 
 function page_exposure_list_init() {
-    if ( $( '.page_exposure_select' ).each( function () {
+
+    if ( typeof $.fn.select2 === 'undefined' ) {
+        return;
+    }
+
+    $( '.page_exposure_select' ).each( function () {
         if ( ! $( this ).data( 'select2' ) ) {
             $( this ).val( '' ).select2( {
                 dropdownParent: $( '.page_exposure_container' ),
@@ -1417,8 +1463,11 @@ function page_exposure_list_init() {
                     },
                 },
             } );
+
         }
-    } ) );
+
+    } );
+
 }
 
 function page_exposure_list_action() {

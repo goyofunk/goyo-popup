@@ -1,10 +1,17 @@
-<?php defined( 'ABSPATH' ) or die( 'Nothing to see here.' ); // Security (disable direct access) ?>
+<?php defined( 'ABSPATH' ) or die( 'Nothing to see here.' ); // Security (disable direct access)
+
+// 호출 규격: 관리 클래스에서 `$config = $this->get_config()` 후 include 함. 분석기·직접 include 대비 폴백.
+if ( ! isset( $config ) || ! is_array( $config ) ) {
+    $config = $this->get_config();
+}
+
+?>
 
 <div id="goyo_popup" class="goyo_popup_form wrap">
     <div class="goyo_popup_head">
         <a href="<?php echo admin_url( 'admin.php?page=bd-ux-popup' ); ?>" class="goyopopup_head_btn btn_register"><span>팝업 리스트</span></a>
 		<div class="goyo_popup_head_inner">
-			<h1 class="goyo_popup_title" lang="en">POPUP </b></h1>
+			<h1 class="goyo_popup_title" lang="en">POPUP </h1>
 		</div>
     </div><!-- .goyo_popup_head -->
     <div class="goyo_popup_contents">

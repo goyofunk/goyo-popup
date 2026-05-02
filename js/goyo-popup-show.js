@@ -71,10 +71,22 @@ jQuery( function ( $ ) {
             }
         } );
 
+        function dismissCookieMatchesSiteToday( cookieRaw ) {
+            try {
+                var siteToday = ( window.__GOYOP && window.__GOYOP.site_calendar_date ) ? window.__GOYOP.site_calendar_date : '';
+                if ( ! cookieRaw || ! siteToday ) {
+                    return false;
+                }
+                var valueTrim = $.trim( String( cookieRaw ) );
+                return /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test( valueTrim ) && valueTrim === siteToday;
+            } catch ( ignore ) {
+                return false;
+            }
+        }
+
         function run() {
-            // Popup Cookie Check
             $( '.goyo_popup_item' ).each( function () {
-                if ( $.cookie( $( this ).attr( 'id' ) ) == 'today_none' ) {
+                if ( dismissCookieMatchesSiteToday( $.cookie( $( this ).attr( 'id' ) ) ) ) {
                     $( this ).remove();
                 } else {
                     popup_count++;
@@ -312,14 +324,19 @@ jQuery( function ( $ ) {
                 }
             } );
 
-            // Popups Cookie Script
             $( '.goyo_popup_notoday' ).on( 'click', function ( e ) {
                 e.preventDefault();
-
-                // Set Cookie
                 var parent_wrap = $( this ).parents( '.goyo_popup_item' );
-
-                $.cookie( parent_wrap.attr( 'id' ), 'today_none', { expires: 1, path: '/' } );
+                var dismissVal = '';
+                try {
+                    dismissVal = ( window.__GOYOP && window.__GOYOP.site_calendar_date ) ? window.__GOYOP.site_calendar_date : '';
+                } catch ( err2 ) {
+                    dismissVal = '';
+                }
+                if ( ! dismissVal ) {
+                    return false;
+                }
+                $.cookie( parent_wrap.attr( 'id' ), dismissVal, { expires: 8, path: '/' } );
 
                 // Popup Close
                 if ( $( '.goyo_popup_item' ).length > 0 ) { // Single

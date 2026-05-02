@@ -326,5 +326,34 @@ if ( ! class_exists( 'GOYO_Bd_UX_Popup_Basic' ) ) {
                 return '';
             }
         }
+
+        /**
+         * "오늘 하루 보지 않음" 쿠키가 활성화인지 확인합니다.
+         * 쿠키 값은 사이트 로컬 일자(wp_date 기준 설정 ▸ 일반) Y-m-d 이어야 하며, 그 값이 현재 사이트 "오늘"과 같을 때만 숨깁니다.
+         * 과거 레거시 값(today_none)은 서버에서 더 이상 막지 않습니다(브라우저 만료 또는 재클릭으로 이행).
+         */
+        protected function is_popup_cookie_dismiss_site_today( $popup_id ) {
+            $popup_id = (int) $popup_id;
+
+            if ( $popup_id <= 0 ) {
+                return false;
+            }
+
+            $key = 'goyo_popup_' . $popup_id;
+
+            if ( ! isset( $_COOKIE[ $key ] ) ) {
+                return false;
+            }
+
+            $val = sanitize_text_field( wp_unslash( (string) $_COOKIE[ $key ] ) );
+
+            if ( '' === $val || ! preg_match( '/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/', $val ) ) {
+                return false;
+            }
+
+            $today_site = function_exists( 'wp_date' ) ? wp_date( 'Y-m-d' ) : date_i18n( 'Y-m-d' );
+
+            return ( $val === $today_site );
+        }
     }
 }
