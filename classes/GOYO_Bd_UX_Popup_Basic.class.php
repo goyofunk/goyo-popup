@@ -83,12 +83,49 @@ if ( ! class_exists( 'GOYO_Bd_UX_Popup_Basic' ) ) {
             $res = null;
 
             if ( $id > 0 ) {
-                $sql = $wpdb->prepare( " SELECT * FROM {$table} WHERE ID = %d ", $id );
+                // 테이블 컬럼명은 소문자 id (Linux/MySQL 환경에서 대소문자 구분 시 오류 방지)
+                $sql = $wpdb->prepare( " SELECT * FROM {$table} WHERE id = %d ", $id );
                 $res = $wpdb->get_row( $sql, ARRAY_A );
             }
 
-            $data = array();
-            $tmp_options = ( is_serialized( $this->is_set( $res['options'], array() ) ) ? unserialize( $res['options'] ) : $res['options'] );
+            // 행이 없으면 신규 폼용 기본값만 반환 (null 접근 방지)
+            if ( ! is_array( $res ) ) {
+                return array(
+                    'id'            => 0,
+                    'image'         => 0,
+                    'image_src'     => '',
+                    'letina'        => 0,
+                    'letina_src'    => '',
+                    'use_flag'      => 'Y',
+                    'platform'      => 'A',
+                    'always_flag'   => 'Y',
+                    'start_date'    => '',
+                    'end_date'      => '',
+                    'url'           => '',
+                    'target'        => 'Y',
+                    'post_ids'      => array(),
+                    'options'       => array(
+                        'top'                   => 0,
+                        'left'                  => 0,
+                        'width'                 => 0,
+                        'height'                => 0,
+                        'text_title'            => '',
+                        'text_content'          => '',
+                        'text_background_color' => '#667FFF',
+                        'text_border_color'     => '#A2DBFF',
+                        'text_border_width'     => 10,
+                        'text_title_color'      => '#ffffff',
+                        'text_content_color'    => '#ffffff',
+                    ),
+                    'sort'          => 0,
+                );
+            }
+
+            $raw_options = isset( $res['options'] ) ? $res['options'] : '';
+            $tmp_options = maybe_unserialize( $raw_options );
+            if ( ! is_array( $tmp_options ) ) {
+                $tmp_options = array();
+            }
             $data = array(
                 'id'            => $this->is_set( $res['id'], 0 ),
                 'image'         => $this->is_set( $res['image'], 0 ),
@@ -102,7 +139,7 @@ if ( ! class_exists( 'GOYO_Bd_UX_Popup_Basic' ) ) {
                 'end_date'      => ( $this->is_set( $res['end_date'] ) ? date( 'Y-m-d H:i', strtotime( $res['end_date'] ) ) : '' ),
                 'url'           => $this->is_set( $res['url'], '' ),
                 'target'        => $this->is_set( $res['target'], 'Y' ),
-                'post_ids'      => ( is_serialized( $this->is_set( $res['post_ids'], array() ) ) ? unserialize( $res['post_ids'] ) : $res['post_ids'] ),
+                'post_ids'      => maybe_unserialize( isset( $res['post_ids'] ) ? $res['post_ids'] : '' ),
                 'options'       => array(
                                     'top'           => $this->is_set( $tmp_options['top'], 0 ),
                                     'left'          => $this->is_set( $tmp_options['left'], 0 ),
@@ -137,7 +174,7 @@ if ( ! class_exists( 'GOYO_Bd_UX_Popup_Basic' ) ) {
                 return $var;
             } else {
                 foreach ( $var as &$item ) {
-                    $item = self::esc_attr( $item );
+                    $item = $this->esc_attr( $item );
                 }
 
                 return $var;
@@ -202,7 +239,10 @@ if ( ! class_exists( 'GOYO_Bd_UX_Popup_Basic' ) ) {
 
         // Check WP Nonce
         protected function check_nonce( $name = '' ) {
-            return wp_verify_nonce( $this->is_set( $_REQUEST[ $name ] ), $name );
+            if ( empty( $name ) || ! isset( $_REQUEST[ $name ] ) ) {
+                return false;
+            }
+            return (bool) wp_verify_nonce( sanitize_text_field( wp_unslash( $_REQUEST[ $name ] ) ), $name );
         }
 
         // User IP

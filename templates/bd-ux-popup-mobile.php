@@ -1,10 +1,18 @@
 <?php defined( 'ABSPATH' ) or die( 'Nothing to see here.' ); // Security (disable direct access).
+/**
+ * 부모에서 include 될 때 `$list`가 설정됨 (실행에는 문제 없음).
+ *
+ * @var array<int, array<string, mixed>> $list
+ */
 ?>
 <!-- 팝업 시작 -->
 <div id="goyo_popup_container" class="mobile">
     <div id="goyo_popup_overlay" ></div>
     <div id="goyo_popup_playground" class="goyo_popup_playground">
-        <?php foreach ( $list as $popup ) : ?>
+        <?php
+        /** @var array<int, array<string, mixed>> $list */
+        foreach ( $list as $popup ) :
+            ?>
             <?php
                 $popup_id   = $this->is_set( $popup[ 'id' ] );
                 $popup_width = intVal( $this->is_set( $popup[ 'options' ][ 'width' ], 0 ) );
@@ -41,7 +49,7 @@
                 <div class="goyo_popup_item_content">
                     <?php if ( $is_text_only ) : ?>
                         <?php if ( $this->is_set( $popup[ 'url' ] ) ) : ?>
-                            <a href="<?php echo $this->is_set( $popup[ 'url' ] ); ?>" <?php echo $target; ?> class="goyo_popup_text_only_box" <?php echo $text_box_style_attr; ?>>
+                            <a href="<?php echo esc_url( $this->is_set( $popup[ 'url' ] ) ); ?>" <?php echo $target; ?> class="goyo_popup_text_only_box" <?php echo $text_box_style_attr; ?>>
                                 <?php if ( ! empty( $text_title ) ) : ?><h4 <?php echo $text_title_style_attr; ?>><?php echo wp_kses_post( $text_title ); ?></h4><?php endif; ?>
                                 <?php if ( ! empty( $text_content ) ) : ?><p <?php echo $text_content_style_attr; ?>><?php echo wp_kses_post( $text_content ); ?></p><?php endif; ?>
                             </a>
@@ -53,7 +61,7 @@
                         <?php endif; ?>
                     <?php else : ?>
                         <?php if ( $this->is_set( $popup[ 'url' ] ) ) : ?>
-                            <a href="<?php echo $this->is_set( $popup[ 'url' ] ); ?>" <?php echo $target; ?>>
+                            <a href="<?php echo esc_url( $this->is_set( $popup[ 'url' ] ) ); ?>" <?php echo $target; ?>>
                                 <?php if ( $this->is_set( $popup[ 'letina' ] ) > 0 ) : ?>
                                     <img srcset="<?php echo $letina_src; ?> 2x" src="<?php echo $image_src; ?>" alt="POPUP <?php echo $popup_id; ?>" <?php echo ( count( $image_style ) > 0 ? 'style="' . implode( ';', $image_style ) . '"' : '' ); ?> />
                                 <?php else : ?>

@@ -3,31 +3,7 @@
 /* **************************************** *
  * Default
  * **************************************** */
-/* Slider */
-#goyo_popup_container .slick-slider{position: relative;display: block;box-sizing: border-box;-webkit-user-select: none;-moz-user-select: none;-ms-user-select: none;user-select: none;-webkit-touch-callout: none;-khtml-user-select: none;-ms-touch-action: pan-y;touch-action: pan-y;-webkit-tap-highlight-color: transparent;}
-#goyo_popup_container .slick-list{position: relative;display: block;overflow: hidden;margin: 0;padding: 0;padding-left:10px;}
-#goyo_popup_container .slick-list:focus{outline: none;}
-#goyo_popup_container .slick-list.dragging{cursor: pointer;cursor: hand;}
-#goyo_popup_container .slick-slider .slick-track, #goyo_popup_container .slick-slider .slick-list{-webkit-transform: translate3d(0, 0, 0);-moz-transform: translate3d(0, 0, 0);-ms-transform: translate3d(0, 0, 0);-o-transform: translate3d(0, 0, 0);transform: translate3d(0, 0, 0);}
-#goyo_popup_container .slick-track{position: relative;top: 0;left: 0;display: block;}
-#goyo_popup_container .slick-track:before, #goyo_popup_container .slick-track:after{display: table;content: '';}
-#goyo_popup_container .slick-track:after{clear: both;}
-#goyo_popup_container .slick-loading .slick-track{visibility: hidden;}
-#goyo_popup_container .slick-slide{display: none;float: left;height: 100%;min-height: 1px;}
-#goyo_popup_container [dir='rtl'] .slick-slide{float: right;}
-#goyo_popup_container .slick-slide img{display: block;}
-#goyo_popup_container .slick-slide.slick-loading img{display: none;}
-#goyo_popup_container .slick-slide.dragging img{pointer-events: none;}
-#goyo_popup_container .slick-initialized .slick-slide{display: block;}
-#goyo_popup_container .slick-loading .slick-slide{visibility: hidden;}
-#goyo_popup_container .slick-vertical .slick-slide{display: block;height: auto;border: 1px solid transparent;}
-#goyo_popup_container .slick-arrow.slick-hidden {display: none;}
-#goyo_popup_container .slick-dots {position: fixed;top: 21px;right: calc(4vw + 5px * 1);font-size: 0;line-height: 1;text-align: center;z-index: 99999;}
-#goyo_popup_container .slick-dots > li {display: inline-block;vertical-align: top;width: 8px;height: 8px;margin: 0 4px;background: #ddd;border-radius: 10px;cursor: pointer;transition: all 400ms;}
-#goyo_popup_container .slick-dots > li:first-child {margin-left: 0;}
-#goyo_popup_container .slick-dots > li:last-child {margin-right: 0;}
-#goyo_popup_container .slick-dots > li.slick-active {width: 18px;background: #fff;}
-#goyo_popup_container .slick-dots > li > button {display: none;}
+/* Default · 슬라이더(slick) 의존 제거됨 — 관련 규칙 삭제 */
 
 /* Font */
 @font-face {

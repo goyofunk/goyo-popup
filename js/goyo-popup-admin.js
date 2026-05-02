@@ -104,7 +104,7 @@ function magnific_popup() {
 
         $this.toggleClass( 'clicked' );
 
-        $.get( ajaxurl, { action: 'goyopopup_admin_form' }, function ( res ) {
+        $.get( ajaxurl, { action: 'goyopopup_admin_form', nonce: ( typeof goyopopupAdmin !== 'undefined' ? goyopopupAdmin.nonceAdminForm : '' ) }, function ( res ) {
 
             if ( $( '#goyo_popup_register' ).length == 0 ) {
 
@@ -145,7 +145,7 @@ function magnific_popup() {
 
         $this.toggleClass( 'clicked' );
 
-        $.get( ajaxurl, { action: 'goyopopup_preview', goyopopup_id: id }, function (res ) {
+        $.get( ajaxurl, { action: 'goyopopup_preview', goyopopup_id: id, nonce: ( typeof goyopopupAdmin !== 'undefined' ? goyopopupAdmin.noncePreview : '' ) }, function (res ) {
 
             if ( res.success ) {
 
@@ -186,7 +186,7 @@ function magnific_popup() {
 
         $this.toggleClass( 'clicked' );
 
-        $.get( ajaxurl, { action: 'goyopopup_admin_form', goyop_id: id }, function ( res ) {
+        $.get( ajaxurl, { action: 'goyopopup_admin_form', goyop_id: id, nonce: ( typeof goyopopupAdmin !== 'undefined' ? goyopopupAdmin.nonceAdminForm : '' ) }, function ( res ) {
 
             if ( $( '#goyo_popup_register' ).length == 0 ) {
 
@@ -1402,7 +1402,7 @@ function page_exposure_list_init() {
                 multiple: 1,
                 maximumSelectionSize: 1,
                 ajax: {
-                    url: '/wp-admin/admin-ajax.php',
+                    url: ( typeof ajaxurl !== 'undefined' ? ajaxurl : '/wp-admin/admin-ajax.php' ),
                     dataType: 'json',
                     delay: 250,
                     cache: true,
@@ -1411,6 +1411,7 @@ function page_exposure_list_init() {
                             search: params.term,
                             page: params.page || 1,
                             action: 'goyopopup_get_post_list',
+                            nonce: ( typeof goyopopupAdmin !== 'undefined' ? goyopopupAdmin.noncePostList : '' ),
                         };
                         return query;
                     },
