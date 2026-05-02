@@ -18,7 +18,7 @@ msgstr ""
 "Last-Translator: \n"
 "Language-Team: \n"
 
-#: pages/front.php:94 templates/bd-ux-popup-mobile.php:66
+#: templates/bd-ux-popup-mobile.php:66
 #: templates/bd-ux-popup-pc.php:66
 msgid "오늘 하루 보지 않음"
 msgstr "Don’t show again today"

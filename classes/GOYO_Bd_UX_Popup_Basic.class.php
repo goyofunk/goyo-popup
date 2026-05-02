@@ -186,29 +186,7 @@ if ( ! class_exists( 'GOYO_Bd_UX_Popup_Basic' ) ) {
 
         // mobile 여부
         protected function is_mobile() {
-            return wp_is_mobile(); //|| $browser->isMobile();
-
-            require_once GOYO_Bd_UX_POPUP_PATH . 'classes/browser.class.php';
-            $browser = new Browser();
-            $is_mobile = wp_is_mobile();
-
-            if ( empty( $_SERVER['HTTP_USER_AGENT'] ) ) {
-                $is_mobile = false;
-            } elseif (
-                strpos( $_SERVER['HTTP_USER_AGENT'], 'Android' ) !== false
-                || strpos( $_SERVER['HTTP_USER_AGENT'], 'Silk/' ) !== false
-                || strpos( $_SERVER['HTTP_USER_AGENT'], 'Kindle' ) !== false
-                || strpos( $_SERVER['HTTP_USER_AGENT'], 'BlackBerry' ) !== false
-                || strpos( $_SERVER['HTTP_USER_AGENT'], 'Opera Mini' ) !== false
-            ) {
-                $is_mobile = true;
-            } elseif ( strpos( $_SERVER['HTTP_USER_AGENT'], 'Mobile' ) !== false && strpos( $_SERVER['HTTP_USER_AGENT'], 'iPad' ) == false ) {
-                $is_mobile = true;
-            } elseif ( strpos( $_SERVER['HTTP_USER_AGENT'], 'iPad' ) !== false ) {
-                $is_mobile = true;
-            }
-
-            return $is_mobile;
+            return wp_is_mobile();
         }
 
         // Nonce Field

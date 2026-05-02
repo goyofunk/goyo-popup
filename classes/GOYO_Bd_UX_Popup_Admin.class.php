@@ -120,11 +120,11 @@ if ( ! class_exists( 'GOYO_Bd_UX_Popup_Admin' ) ) {
                 wp_enqueue_script( 'jQuery-serialize', GOYO_Bd_UX_POPUP_URL . '/js/jquery.serialize-object.min.js', array( 'jquery' ), '1.0.0', true );
                 wp_enqueue_script( 'jQuery-easing', GOYO_Bd_UX_POPUP_URL . '/js/jquery.easing.1.3.min.js', array( 'jquery' ), '1.3.1', true );
 
-                wp_enqueue_script( 'magnific-popup', GOYO_Bd_UX_POPUP_URL . '/js/vendors/popup/jquery.magnific-popup.min.js', array( 'jquery' ), '1.0.0', true );
+                wp_enqueue_script( 'magnific-popup', GOYO_Bd_UX_POPUP_URL . '/js/vendors/popup/jquery.magnific-popup.js', array( 'jquery' ), '1.0.0', true );
                 wp_enqueue_script( 'icheck', GOYO_Bd_UX_POPUP_URL . '/js/vendors/icheck/icheck.min.js', array( 'jquery' ), '1.0.0', true );
                 wp_enqueue_script( 'browser-selector', GOYO_Bd_UX_POPUP_URL . '/js/vendors/browser-selector.js', array( 'jquery' ), '1.0.0', true );
                 wp_enqueue_script( 'GOYOP-imageloaded', GOYO_Bd_UX_POPUP_URL . '/js/imagesloaded.pkgd.min.js', array( 'jquery' ), '3.1.8', true );
-                wp_enqueue_script( 'slick', GOYO_Bd_UX_POPUP_URL . '/js/vendors/slider/slick/slick.min.js', array('jquery'), '1.6.0', true);
+                wp_enqueue_script( 'slick', GOYO_Bd_UX_POPUP_URL . '/js/vendors/slider/slick/slick.js', array('jquery'), '1.6.0', true);
                 wp_enqueue_script( 'GOYOP-admin-script', GOYO_Bd_UX_POPUP_URL . '/js/goyo-popup-admin.js', array( 'jquery' ), '1.0.0', true );
 
                 wp_enqueue_script( 'jQuery-select2', GOYO_Bd_UX_POPUP_URL . '/js/select2.min.js', array( 'jquery' ), '4.0.7', true );
@@ -164,7 +164,14 @@ if ( ! class_exists( 'GOYO_Bd_UX_Popup_Admin' ) ) {
                 array( $this, 'admin_list' )
             );
 
-           
+            add_submenu_page(
+                'bd-ux-popup',
+                '팝업 설정',
+                '팝업 설정',
+                'edit_posts',
+                'bd-ux-popup-config',
+                array( $this, 'admin_config_page' )
+            );
         }
 
         public function admin_list() {
@@ -181,6 +188,11 @@ if ( ! class_exists( 'GOYO_Bd_UX_Popup_Admin' ) ) {
             include GOYO_Bd_UX_POPUP_PATH . 'pages/admin_list.php';
         }
 
+        public function admin_config_page() {
+            $config = $this->get_config();
+
+            include GOYO_Bd_UX_POPUP_PATH . 'pages/admin_config.php';
+        }
 
         public function admin_form() {
             $goyop_id = $this->is_set( $_REQUEST['goyop_id'], 0 );

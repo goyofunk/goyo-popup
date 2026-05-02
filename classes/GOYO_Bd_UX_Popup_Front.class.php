@@ -56,7 +56,7 @@ if ( ! class_exists( 'GOYO_Bd_UX_Popup_Front' ) ) {
                 wp_enqueue_script( 'GOYOP-touchswipe', GOYO_Bd_UX_POPUP_URL . '/js/jquery.touchSwipe.min.js', array(), '1.6', true );
                 wp_enqueue_script( 'GOYOP-imageloaded', GOYO_Bd_UX_POPUP_URL . '/js/imagesloaded.pkgd.min.js', array( 'jquery' ), '3.1.8', true );
                 wp_enqueue_script( 'GOYOP-show-script', GOYO_Bd_UX_POPUP_URL . '/js/goyo-popup-show.js', array( 'jquery', 'GOYOP-jquery-cookie' ), '1.1.8', true );
-                wp_enqueue_script( 'slick', GOYO_Bd_UX_POPUP_URL . '/js/vendors/slider/slick/slick.min.js', array('jquery'), '1.6.0', true);
+                wp_enqueue_script( 'slick', GOYO_Bd_UX_POPUP_URL . '/js/vendors/slider/slick/slick.js', array('jquery'), '1.6.0', true);
 
                 $template = 'bd-ux-popup-' . $type . '.php';
 
@@ -108,7 +108,7 @@ if ( ! class_exists( 'GOYO_Bd_UX_Popup_Front' ) ) {
                 wp_enqueue_script( 'GOYOP-touchswipe', GOYO_Bd_UX_POPUP_URL . '/js/jquery.touchSwipe.min.js', array(), '1.6', true );
                 wp_enqueue_script( 'GOYOP-imageloaded', GOYO_Bd_UX_POPUP_URL . '/js/imagesloaded.pkgd.min.js', array( 'jquery' ), '3.1.8', true );
                 wp_enqueue_script( 'GOYOP-show-script', GOYO_Bd_UX_POPUP_URL . '/js/goyo-popup-show.js', array( 'jquery', 'GOYOP-jquery-cookie' ), '1.1.9', true );
-                wp_enqueue_script( 'slick', GOYO_Bd_UX_POPUP_URL . '/js/vendors/slider/slick/slick.min.js', array('jquery'), '1.6.0', true);
+                wp_enqueue_script( 'slick', GOYO_Bd_UX_POPUP_URL . '/js/vendors/slider/slick/slick.js', array('jquery'), '1.6.0', true);
 
                 wp_localize_script( 'GOYOP-show-script', '__GOYOP', array(
                     'home_url'  => get_home_url(),
