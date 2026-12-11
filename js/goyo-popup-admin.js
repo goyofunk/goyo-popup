@@ -1,3 +1,8 @@
+function goyoPopupTranslate( text ) {
+    var messages = window.goyopopupAdmin && window.goyopopupAdmin.messages;
+    return messages && Object.prototype.hasOwnProperty.call( messages, text ) ? messages[ text ] : text;
+}
+
 jQuery( function ( $ ) {
 
 
@@ -13,13 +18,14 @@ switch_init();
 icheck_init();
 accordion_init();
 accordion_list();
-range_handle();
+range_handle_all();
 match_height();
 color_picker();
 datetime_picker();
 overlay_color();
 btn_hover();
 admin_studio_goyo_link();
+position_type_toggle();
 
 focus_on_tab_only();
 
@@ -35,7 +41,7 @@ $( document ).ajaxComplete( function () {
     switch_init();
     icheck_init();
     accordion_init();
-    range_handle();
+    range_handle_all();
     match_height();
     color_picker();
     datetime_picker();
@@ -229,7 +235,7 @@ function magnific_popup() {
 
         if ( data ) {
 
-            if ( confirm( '팝업을 삭제하시겠습니까?' ) ) {
+            if ( confirm( goyoPopupTranslate( '팝업을 삭제하시겠습니까?' ) ) ) {
 
                 data.goyopopup_id = $this.closest( '.goyo_popup_item' ).data( 'goyopopup-id' );
 
@@ -237,7 +243,7 @@ function magnific_popup() {
 
                     if ( res.success ) {
 
-                        alert( '삭제되었습니다' );
+                        alert( goyoPopupTranslate( '삭제되었습니다' ) );
 
                         $this.closest( '.goyo_popup_item' ).fadeOut( 'slow', function () { $( this ).remove(); } );
 
@@ -255,7 +261,7 @@ function magnific_popup() {
 
         } else {
 
-            alert( '잘못된 접근입니다.' );
+            alert( goyoPopupTranslate( '잘못된 접근입니다.' ) );
             location.reload();
 
         }
@@ -322,8 +328,8 @@ function click_button() {
 
         $desc.toggleClass( 'active', has_text );
         $actions.toggleClass( 'active', has_text );
-        $desc.find( 'strong' ).text( title || '제목 없음' );
-        $desc.find( 'span' ).text( content || '내용 없음' );
+        $desc.find( 'strong' ).text( title || goyoPopupTranslate( '제목 없음' ) );
+        $desc.find( 'span' ).text( content || goyoPopupTranslate( '내용 없음' ) );
     }
 
     $( document ).on( 'click', '.url_clear', function () {
@@ -527,7 +533,7 @@ function click_button() {
         var $content_color_input = $register_wrap.find( '[name="goyopopup[options][text_content_color]"]' );
 
         if ( ! title && ! content ) {
-            alert( '제목 또는 내용을 입력해주세요.' );
+            alert( goyoPopupTranslate( '제목 또는 내용을 입력해주세요.' ) );
             return false;
         }
 
@@ -582,35 +588,35 @@ function click_button() {
     // RESET CONFIG
     $( document ).on( 'click', '.goyo_popup_btn_undo, .goyo_popup_btn_delete', function () {
 
-        var msg = ( $( this ).hasClass( 'goyo_popup_btn_undo' ) ? '설정을 초기화 하시겠습니까?' : '설정을 취소하시겠습니까?' );
+        var msg = ( $( this ).hasClass( 'goyo_popup_btn_undo' ) ? goyoPopupTranslate( '설정을 초기화 하시겠습니까?' ) : goyoPopupTranslate( '설정을 취소하시겠습니까?' ) );
 
         if ( ! confirm( msg ) ) { return false; }
 
-        if ( ( $( this ).hasClass( 'goyo_popup_btn_undo' ) && typeof goyopopup.default !== 'undefined' ) || ( $( this ).hasClass( 'goyo_popup_btn_delete' ) && typeof goyopopup.current !== 'undefined' ) ) {
+        if ( typeof goyopopupAdminConfig === 'undefined' ) { return false; }
 
-            var data = ( $( this ).hasClass( 'goyo_popup_btn_delete' ) ? goyopopup.current : goyopopup.default );
+        var data = ( $( this ).hasClass( 'goyo_popup_btn_delete' ) ? goyopopupAdminConfig.currentConfig : goyopopupAdminConfig.defaultConfig );
+
+        if ( data ) {
 
             set_config_data( data );
 
         }
 
-        function set_config_data( data, parent ) {
+        function set_config_data( data, pathParts ) {
+
+            pathParts = pathParts || [];
 
             $.each( data, function ( key, value ) {
 
-                if ( typeof value === 'object' ) {
+                var path = pathParts.concat( [ key ] );
 
-                    set_config_data( value, key );
+                if ( typeof value === 'object' && value !== null ) {
+
+                    set_config_data( value, path );
 
                 } else {
 
-                    var name = 'goyopopup[' + key + ']';
-
-                    if ( typeof parent !== 'undefined' ) {
-
-                        name = 'goyopopup[' + parent + '][' + key + ']';
-
-                    }
+                    var name = 'goyopopup[' + path.join( '][' ) + ']';
 
                     var $target = $( '[name="' + name + '"]' );
                     var type    = $target.attr( 'type' );
@@ -648,9 +654,9 @@ function click_button() {
 
                         $target.val( value );
 
-                        if ( $target.closest( '.range_overlay_wrap' ).length > 0 ) {
+                        if ( $target.closest( '.goyo_range_wrap' ).length > 0 ) {
 
-                            $( '#range_overlay' ).slider( 'option', 'value', value );
+                            $target.closest( '.goyo_range_wrap' ).find( '.goyo_range_native' ).val( value ).trigger( 'input' );
 
                         }
 
@@ -683,6 +689,9 @@ function click_button() {
         var y           = $( '[name="goyopopup[shadow][y]"]' ).val();
         var size        = $( '[name="goyopopup[shadow][size]"]' ).val();
         var color       = $( '[name="goyopopup[shadow][color]"]' ).val();
+        var opacity     = parseFloat( $( '[name="goyopopup[shadow][opacity]"]' ).val() );
+
+        opacity = ( isNaN( opacity ) ? 0.2 : Math.min( 1, Math.max( 0, opacity ) ) );
 
         if ( parseInt( x ) ) {
 
@@ -747,7 +756,7 @@ function click_button() {
 
         if ( use_flag ) {
 
-            $target.css( 'box-shadow', x + 'px ' + y + 'px ' + size + 'px ' + color );
+            $target.css( 'box-shadow', x + 'px ' + y + 'px ' + size + 'px ' + goyo_hex_to_rgba( color, opacity ) );
 
         } else {
 
@@ -870,59 +879,61 @@ function accordion_list() {
 
 
 /**
- * RANGE HANDLE
+ * 네이티브 range 인풋 공통 처리 - .goyo_range_wrap 마다 값 동기화 + 미리보기 갱신
+ * (오버레이 투명도, 그림자 투명도 등 여러 슬라이더에서 재사용)
  *
- * @author STUDIO-GOYO (SUMI, 201)
+ * @author STUDIO-GOYO (201)
  */
-function range_handle() {
+function range_handle_all() {
 
-    var $slider = $( '#range_overlay' );
+    $( '.goyo_range_wrap' ).each( function () {
 
-    if ( ! $slider.length ) {
-        return;
-    }
+        var $wrap   = $( this );
+        var $range  = $( '.goyo_range_native', $wrap );
+        var $target = $( 'input:hidden', $wrap );
+        var $value  = $( '.goyo_range_value', $wrap );
 
-    if ( typeof $slider.slider !== 'function' ) {
-        return;
-    }
-
-    if ( $slider.hasClass( 'ui-slider' ) ) {
-        try {
-            $slider.slider( 'destroy' );
-        } catch ( e ) {
+        if ( ! $range.length ) {
             return;
         }
-    }
 
-    var $handle = $( '#range_overlay_handle' );
-    var $wrap   = $handle.closest( '.range_overlay_wrap' );
-    var $target = $( 'input:hidden', $wrap );
+        var min  = parseFloat( $range.attr( 'min' ) );
+        var max  = parseFloat( $range.attr( 'max' ) );
+        var step = parseFloat( $range.attr( 'step' ) ) || 1;
+        var decimals = ( String( step ).split( '.' )[ 1 ] || '' ).length;
 
-    $slider.slider( {
-      range     : 'min',
-      value     : parseInt( $target.val() ) ? parseInt( $target.val() ) : 50,
-      min       : 0,
-      max       : 100,
-      create    : function () {
+        function update( val ) {
 
-                    $handle.text( $( this ).slider( 'value' ) );
-                    $( '.overlay_box' ).css( { opacity: $( this ).slider( 'value' ) * 0.01 } );
+            val = parseFloat( val );
+            val = ( isNaN( val ) ? min : Math.min( max, Math.max( min, val ) ) );
+            val = parseFloat( val.toFixed( decimals ) );
 
-                },
-      slide     : function ( event, ui ) {
+            $target.val( val );
+            $value.text( val );
 
-                    $handle.text( ui.value );
-                    $target.val( ui.value );
-                    $( '.overlay_box' ).css( { opacity: ui.value * 0.01 } );
+            if ( $wrap.hasClass( 'goyo_range_overlay' ) ) {
 
-                },
-      change    : function ( event, ui ) {
+                $( '.overlay_box' ).css( { opacity: val * 0.01 } );
 
-                    $handle.text( ui.value );
-                    $target.val( ui.value );
-                    $( '.overlay_box' ).css( { opacity: ui.value * 0.01 } );
+            }
 
-                }
+            if ( $wrap.hasClass( 'goyo_range_shadow_opacity' ) ) {
+
+                // 그림자 미리보기는 [name*=shadow] input 이벤트에 위임되어 있음
+                $target.trigger( 'input' );
+
+            }
+
+        }
+
+        update( $range.val() );
+
+        $range.off( 'input.goyoRange change.goyoRange' ).on( 'input.goyoRange change.goyoRange', function () {
+
+            update( $( this ).val() );
+
+        } );
+
     } );
 
 }
@@ -934,6 +945,27 @@ function overlay_color() {
         $( '.overlay_box' ).css( 'background', $( this ).val() );
 
     } );
+
+}
+
+/**
+ * 팝업 위치 지정 - "왼쪽" 선택 시에만 좌표 입력 필드 노출
+ *
+ * @author STUDIO-GOYO (201)
+ */
+function position_type_toggle() {
+
+    function update() {
+
+        var type = $( 'input[name="goyopopup[position][type]"]:checked' ).val();
+
+        $( '.goyo_position_offset_fields' ).toggleClass( 'active', type === 'left' );
+
+    }
+
+    update();
+
+    $( document ).on( 'ifChecked change', 'input[name="goyopopup[position][type]"]', update );
 
 }
 
@@ -1084,9 +1116,9 @@ function datetime_picker() {
             oneLine         : true,
             dateFormat      : 'yy-mm-dd',
             timeFormat      : 'HH:mm',
-            currentText     : '현재',
-            closeText       : '닫기',
-            timeText        : '시간',
+            currentText     : goyoPopupTranslate( '현재' ),
+            closeText       : goyoPopupTranslate( '닫기' ),
+            timeText        : goyoPopupTranslate( '시간' ),
             onClose         : function () {
 
                                 if ( ! $start_date.val() ) {
@@ -1114,9 +1146,9 @@ function datetime_picker() {
             oneLine         : true,
             dateFormat      : 'yy-mm-dd',
             timeFormat      : 'HH:mm',
-            currentText     : '현재',
-            closeText       : '닫기',
-            timeText        : '시간',
+            currentText     : goyoPopupTranslate( '현재' ),
+            closeText       : goyoPopupTranslate( '닫기' ),
+            timeText        : goyoPopupTranslate( '시간' ),
             hour            : 23,
             minute          : 59,
             onClose         : function () {
@@ -1207,25 +1239,25 @@ function goyopopup_form_submit() {
                 var text_content = $.trim( $( '[name="goyopopup[options][text_content]"]', $form ).val() );
 
                 if ( ! text_title && ! text_content ) {
-                    alert( '기본 이미지를 선택하거나 텍스트를 입력해주세요.' );
+                    alert( goyoPopupTranslate( '기본 이미지를 선택하거나 텍스트를 입력해주세요.' ) );
                     return false;
                 }
 
             }
 
             if ( $( '[name="goyopopup[platform]"]:checked', $form ).length == 0 ) {
-                alert( '팝업 노출 위치를 선택해주세요.' );
+                alert( goyoPopupTranslate( '팝업 노출 위치를 선택해주세요.' ) );
                 return false;
             }
 
             if ( $( '[name="goyopopup[always_flag]"]:checked', $form ).length == 0 ) {
                 if ( ! $( '[name="goyopopup[start_date]"]', $form ).val() || ! $( '[name="goyopopup[end_date]"]', $form ).val() ) {
-                    alert( '팝업 게시기간을 설정해주세요.' );
+                    alert( goyoPopupTranslate( '팝업 게시기간을 설정해주세요.' ) );
                     return false;
                 }
             }
 
-            if ( confirm( '팝업을 저장하시겠습니까?' ) ) {
+            if ( confirm( goyoPopupTranslate( '팝업을 저장하시겠습니까?' ) ) ) {
 
                 $.ajax( {
                     url: ajaxurl,
@@ -1236,16 +1268,16 @@ function goyopopup_form_submit() {
 
                         if ( res && res.success ) {
                             $.magnificPopup.close();
-                            alert( '저장되었습니다.' );
+                            alert( goyoPopupTranslate( '저장되었습니다.' ) );
                             window.location.reload();
                             return;
                         }
 
-                        alert( ( res && res.data ) ? res.data : '저장에 실패했습니다.' );
+                        alert( ( res && res.data ) ? res.data : goyoPopupTranslate( '저장에 실패했습니다.' ) );
 
                     },
                     error: function () {
-                        alert( '저장 요청 처리 중 오류가 발생했습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.' );
+                        alert( goyoPopupTranslate( '저장 요청 처리 중 오류가 발생했습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.' ) );
                     }
                 } );
 
@@ -1269,7 +1301,7 @@ function goyopopup_form_submit() {
             var $form   = $( this );
             var postCfg = $form.serialize();
 
-            if ( confirm( '설정을 저장하시겠습니까?' ) ) {
+            if ( confirm( goyoPopupTranslate( '설정을 저장하시겠습니까?' ) ) ) {
                 $.ajax( {
                     url: ajaxurl,
                     type: 'POST',
@@ -1277,13 +1309,13 @@ function goyopopup_form_submit() {
                     dataType: 'json',
                     success: function ( res ) {
                         if ( res && res.success ) {
-                            alert( '설정이 저장되었습니다' );
+                            alert( goyoPopupTranslate( '설정이 저장되었습니다' ) );
                         } else {
-                            alert( ( res && res.data ) ? res.data : '저장에 실패했습니다.' );
+                            alert( ( res && res.data ) ? res.data : goyoPopupTranslate( '저장에 실패했습니다.' ) );
                         }
                     },
                     error: function () {
-                        alert( '저장 요청 처리 중 오류가 발생했습니다.' );
+                        alert( goyoPopupTranslate( '저장 요청 처리 중 오류가 발생했습니다.' ) );
                     }
                 } );
 
@@ -1311,6 +1343,10 @@ function goyopopup_form_submit() {
  */
 function sortable_handle() {
 
+    if ( ! $( '.goyo_popup_item_wrap' ).length || typeof $.fn.sortable !== 'function' ) {
+        return;
+    }
+
     $( '.goyo_popup_item_wrap' ).each( function () {
         var $w = $( this );
         if ( $w.data( 'ui-sortable' ) ) {
@@ -1331,7 +1367,7 @@ function sortable_handle() {
 
                             var $wrap           = $( this ).closest( '.goyo_popup_list_box' );
                             var data            = $( '.goyopopup_sort_form' ).serializeObject();
-                            var tmp_title       = '게시 중지';
+                            var tmp_title       = goyoPopupTranslate( '게시 중지' );
 
                             data.type           = 'close';
                             data.goyopopup_ids    = [];
@@ -1366,7 +1402,7 @@ function sortable_handle() {
 
                                             if ( item.always_flag == 'Y' ) {
 
-                                                $( '.post_date', $target ).text( '항상 노출' );
+                                                $( '.post_date', $target ).text( goyoPopupTranslate( '항상 노출' ) );
 
                                             } else {
 
@@ -1398,7 +1434,7 @@ function sortable_handle() {
 
                                                 if ( ( ( new Date() ) > ( new Date( item.end_date ) ) ) && ( $( '.term_end_sticker', $target ).length == 0 ) ) {
 
-                                                    $( '.goyo_popup_item_fig', $target ).append( $( '<p />', { class: 'term_end_sticker', html: $( '<span />', { text: '기간종료' } ) } ) );
+                                                    $( '.goyo_popup_item_fig', $target ).append( $( '<p />', { class: 'term_end_sticker', html: $( '<span />', { text: goyoPopupTranslate( '기간종료' ) } ) } ) );
 
                                                 }
 
@@ -1529,6 +1565,32 @@ function is_mobile() {
 
 }
 
+// HEX 색상 + 투명도(0~1) -> "rgba(r, g, b, a)" 변환 (그림자 미리보기가 실제 사이트 렌더링과 같은 값을 쓰도록)
+function goyo_hex_to_rgba( hex, alpha ) {
+
+    hex = ( hex || '' ).replace( '#', '' );
+
+    if ( hex.length === 3 ) {
+
+        hex = hex[ 0 ] + hex[ 0 ] + hex[ 1 ] + hex[ 1 ] + hex[ 2 ] + hex[ 2 ];
+
+    }
+
+    if ( ! /^[0-9a-fA-F]{6}$/.test( hex ) ) {
+
+        hex = '000000';
+
+    }
+
+    var r = parseInt( hex.substring( 0, 2 ), 16 );
+    var g = parseInt( hex.substring( 2, 4 ), 16 );
+    var b = parseInt( hex.substring( 4, 6 ), 16 );
+    var a = ( isNaN( alpha ) ? 1 : Math.min( 1, Math.max( 0, alpha ) ) );
+
+    return 'rgba(' + r + ', ' + g + ', ' + b + ', ' + a + ')';
+
+}
+
 
 
 // GOYO POPUP PREVIEW
@@ -1648,15 +1710,20 @@ function goyopopup_show() {
 
 
 // jQuery DatePicker Default Setting ( KOR )
-jQuery.datepicker.setDefaults( {
-    dateFormat          : 'yy-mm-dd',
-    prevText            : '이전 달',
-    nextText            : '다음 달',
-    monthNames          : [ '1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월' ],
-    monthNamesShort     : [ '1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월' ],
-    dayNames            : [ '일', '월', '화', '수', '목', '금', '토' ],
-    dayNamesShort       : [ '일', '월', '화', '수', '목', '금', '토' ],
-    dayNamesMin         : [ '일', '월', '화', '수', '목', '금', '토' ],
-    showMonthAfterYear  : true,
-    yearSuffix          : '년'
-} );
+// 설정 페이지 등 datepicker 위젯을 로드하지 않는 화면도 이 스크립트 번들을 공유하므로 존재 여부를 확인한다.
+if ( typeof jQuery.datepicker !== 'undefined' ) {
+
+    jQuery.datepicker.setDefaults( {
+        dateFormat          : 'yy-mm-dd',
+        prevText            : goyoPopupTranslate( '이전 달' ),
+        nextText            : goyoPopupTranslate( '다음 달' ),
+        monthNames          : [ goyoPopupTranslate( '1월' ), goyoPopupTranslate( '2월' ), goyoPopupTranslate( '3월' ), goyoPopupTranslate( '4월' ), goyoPopupTranslate( '5월' ), goyoPopupTranslate( '6월' ), goyoPopupTranslate( '7월' ), goyoPopupTranslate( '8월' ), goyoPopupTranslate( '9월' ), goyoPopupTranslate( '10월' ), goyoPopupTranslate( '11월' ), goyoPopupTranslate( '12월' ) ],
+        monthNamesShort     : [ goyoPopupTranslate( '1월' ), goyoPopupTranslate( '2월' ), goyoPopupTranslate( '3월' ), goyoPopupTranslate( '4월' ), goyoPopupTranslate( '5월' ), goyoPopupTranslate( '6월' ), goyoPopupTranslate( '7월' ), goyoPopupTranslate( '8월' ), goyoPopupTranslate( '9월' ), goyoPopupTranslate( '10월' ), goyoPopupTranslate( '11월' ), goyoPopupTranslate( '12월' ) ],
+        dayNames            : [ goyoPopupTranslate( '일' ), goyoPopupTranslate( '월' ), goyoPopupTranslate( '화' ), goyoPopupTranslate( '수' ), goyoPopupTranslate( '목' ), goyoPopupTranslate( '금' ), goyoPopupTranslate( '토' ) ],
+        dayNamesShort       : [ goyoPopupTranslate( '일' ), goyoPopupTranslate( '월' ), goyoPopupTranslate( '화' ), goyoPopupTranslate( '수' ), goyoPopupTranslate( '목' ), goyoPopupTranslate( '금' ), goyoPopupTranslate( '토' ) ],
+        dayNamesMin         : [ goyoPopupTranslate( '일' ), goyoPopupTranslate( '월' ), goyoPopupTranslate( '화' ), goyoPopupTranslate( '수' ), goyoPopupTranslate( '목' ), goyoPopupTranslate( '금' ), goyoPopupTranslate( '토' ) ],
+        showMonthAfterYear  : true,
+        yearSuffix          : goyoPopupTranslate( '년' )
+    } );
+
+}

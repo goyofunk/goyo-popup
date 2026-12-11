@@ -7,10 +7,10 @@
  * 1)
  */
 
-window.GOYO_Bd_UX_POPUP = {};
+window.GOYO_POPUP = {};
 
 jQuery( function ( $ ) {
-    window.GOYO_Bd_UX_POPUP.init = function () {
+    window.GOYO_POPUP.init = function () {
         var $container = $( '#goyo_popup_container' );
         var $popup_group = $( '#goyo_popup_playground' );
         var $overlay = $( '#goyo_popup_overlay' );
@@ -24,7 +24,7 @@ jQuery( function ( $ ) {
         } catch ( e ) { }
 
         $.ajax( {
-            url: home_url + '/wp-json/goyo-bd-ux-popup/list/',
+            url: home_url + '/wp-json/goyo-popup/list/',
             method: 'get',
             data: {
                 type: ( is_mobile ? 'mobile' : 'pc' ),
@@ -49,7 +49,7 @@ jQuery( function ( $ ) {
                     url: home_url + '/wp-admin/admin-ajax.php',
                     method: 'get',
                     data: {
-                        action: 'GOYO_Bd_UX_popup',
+                        action: 'goyo_popup',
                         type: ( is_mobile ? 'mobile' : 'pc' ),
                         location: location.href,
                         language: ( typeof window.__GOYOP.language !== 'undefined' ? window.__GOYOP.language : language ),
@@ -101,13 +101,7 @@ jQuery( function ( $ ) {
                     $this.imagesLoaded( function () {
                         // Single Popup (Only One)
                         if ( popup_count == 1 && ! parseInt( $( '.goyo_popup_item' ).css( 'left' ).replace( 'px', '' ) ) && ! parseInt( $( '.goyo_popup_item' ).css( 'top' ).replace( 'px', '' ) ) ) {
-                            $( '.goyo_popup_item' ).css( {
-                                'position': 'fixed',
-                                'margin-top': - ( $( '.goyo_popup_item' ).height() / 2 ) + 'px',
-                                'margin-left': - ( $( '.goyo_popup_item' ).width() / 2 ) + 'px',
-                                'top': '50%',
-                                'left': '50%'
-                            } );
+                            apply_single_popup_position( $( '.goyo_popup_item' ) );
                         }
                         
                         // Multiple Popups - Center positioning
@@ -183,7 +177,7 @@ jQuery( function ( $ ) {
             if ( is_mobile == true ) {
                 if ( $( '.goyo_popup_item' ).length > 0 ) {
                     // Scroll Remove
-                    $( 'body' ).addClass( 'bd_ux_popup_scroll_remove' );
+                    $( 'body' ).addClass( 'goyo_popup_scroll_remove' );
 
                     // Overlay Height 100%
                     window.scroll( function () {
@@ -216,6 +210,14 @@ jQuery( function ( $ ) {
                             var offsetY = index * overlapY;
                             var popupWidth = getPopupWidth( $popup, true );
                             var popupHeight = getPopupHeight( $popup, true );
+
+                            // 뷰포트 520px 이하에서는 무슨 일이 있어도 폭이 320px 을 넘지 않도록 강제 (원본 비율 유지)
+                            if ( $( window ).width() <= 520 ) {
+                                var clampedMulti = clamp_popup_size_by_width( popupWidth, popupHeight, 320 );
+                                popupWidth = clampedMulti.width;
+                                popupHeight = clampedMulti.height;
+                            }
+
                             var centerX = ( $( window ).width() - popupWidth ) / 2;
                             var centerY = ( $( window ).height() - popupHeight ) / 2;
                             
@@ -242,10 +244,22 @@ jQuery( function ( $ ) {
                                 var popup_height = getPopupHeight( $this, true );
                                 var max_width = Math.floor( viewport_width * 0.9 );
 
+                                // 뷰포트 520px 이하에서는 무슨 일이 있어도 폭이 320px 을 넘지 않도록 강제
+                                if ( viewport_width <= 520 && max_width > 320 ) {
+                                    max_width = 320;
+                                }
+
                                 if ( is_text_only ) {
+
                                     popup_width = max_width;
+
                                 } else {
-                                    popup_width = Math.min( popup_width, max_width );
+
+                                    // 폭을 줄여야 하면 원본 비율 그대로 세로도 함께 축소
+                                    var clampedSingle = clamp_popup_size_by_width( popup_width, popup_height, max_width );
+                                    popup_width = clampedSingle.width;
+                                    popup_height = clampedSingle.height;
+
                                 }
 
                                 $this.css( {
@@ -279,7 +293,7 @@ jQuery( function ( $ ) {
                         e.preventDefault();
 
                         // Scroll Active
-                        $( 'body' ).removeClass( 'bd_ux_popup_scroll_remove' );
+                        $( 'body' ).removeClass( 'goyo_popup_scroll_remove' );
 
                         $container.fadeOut( 'fast', function () {
                             $( this ).remove();
@@ -296,7 +310,7 @@ jQuery( function ( $ ) {
                 if ( $( '.goyo_popup_item' ).length > 0 ) { // Single
                     if ( is_mobile == true ) {
                         // Scroll Active
-                        $( 'body' ).removeClass( 'bd_ux_popup_scroll_remove' );
+                        $( 'body' ).removeClass( 'goyo_popup_scroll_remove' );
                     }
 
                     if ( $( '.goyo_popup_item' ).length > 1 ) { // two or more
@@ -308,7 +322,7 @@ jQuery( function ( $ ) {
                             if ( $( '.goyo_popup_item' ).length == 0 ) {
                                 // Scroll Active
                                 if ( is_mobile == true ) {
-                                    $( 'body' ).removeClass( 'bd_ux_popup_scroll_remove' );
+                                    $( 'body' ).removeClass( 'goyo_popup_scroll_remove' );
                                 }
                                 
                                 $container.fadeOut( 'fast', function () {
@@ -342,7 +356,7 @@ jQuery( function ( $ ) {
                 if ( $( '.goyo_popup_item' ).length > 0 ) { // Single
                     if ( is_mobile == true ) {
                         // Scroll Active
-                        $( 'body' ).removeClass( 'bd_ux_popup_scroll_remove' );
+                        $( 'body' ).removeClass( 'goyo_popup_scroll_remove' );
                     }
 
                     if ( $( '.goyo_popup_item' ).length > 1 ) { // two or more
@@ -354,7 +368,7 @@ jQuery( function ( $ ) {
                             if ( $( '.goyo_popup_item' ).length == 0 ) {
                                 // Scroll Active
                                 if ( is_mobile == true ) {
-                                    $( 'body' ).removeClass( 'bd_ux_popup_scroll_remove' );
+                                    $( 'body' ).removeClass( 'goyo_popup_scroll_remove' );
                                 }
                                 
                                 $container.fadeOut( 'fast', function () {
@@ -371,6 +385,54 @@ jQuery( function ( $ ) {
             } );
 
         }
+    }
+
+    /**
+     * 팝업 1개만 노출될 때(PC)의 위치 결정 - 관리자 설정(센터/왼쪽) 반영.
+     * 뷰포트 너비가 820px 이하면 설정과 무관하게 항상 화면 중앙에 표시한다.
+     */
+    function apply_single_popup_position( $popup ) {
+        var POSITION_FORCE_CENTER_WIDTH = 820;
+        var position = ( window.__GOYOP && window.__GOYOP.position ) ? window.__GOYOP.position : { type: 'center' };
+        var useLeft = ( position.type === 'left' && $( window ).width() > POSITION_FORCE_CENTER_WIDTH );
+
+        if ( useLeft ) {
+            var leftValue = ( position.left && typeof position.left.value !== 'undefined' ) ? position.left.value : 50;
+            var leftUnit  = ( position.left && position.left.unit ) ? position.left.unit : 'px';
+            var topValue  = ( position.top && typeof position.top.value !== 'undefined' ) ? position.top.value : 50;
+            var topUnit   = ( position.top && position.top.unit ) ? position.top.unit : 'px';
+
+            $popup.css( {
+                'position'    : 'fixed',
+                'margin-top'  : 0,
+                'margin-left' : 0,
+                'top'         : topValue + topUnit,
+                'left'        : leftValue + leftUnit
+            } );
+        } else {
+            $popup.css( {
+                'position'    : 'fixed',
+                'margin-top'  : - ( $popup.height() / 2 ) + 'px',
+                'margin-left' : - ( $popup.width() / 2 ) + 'px',
+                'top'         : '50%',
+                'left'        : '50%'
+            } );
+        }
+    }
+
+    /**
+     * 폭이 maxWidth 를 넘으면 원본 비율(width:height) 그대로 세로도 함께 줄여서 반환.
+     * 넘지 않으면 원본 값 그대로 반환.
+     */
+    function clamp_popup_size_by_width( width, height, maxWidth ) {
+        if ( ! ( width > maxWidth ) ) {
+            return { width: width, height: height };
+        }
+
+        return {
+            width: maxWidth,
+            height: Math.round( height * ( maxWidth / width ) )
+        };
     }
 
     function getPopupWidth( $popup, is_mobile ) {
@@ -399,7 +461,7 @@ jQuery( function ( $ ) {
         return $popup.outerHeight( true );
     }
 
-    window.GOYO_Bd_UX_POPUP.init();
+    window.GOYO_POPUP.init();
 
     // Device type
     function checkDeviceType() {

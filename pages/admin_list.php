@@ -1,7 +1,7 @@
 <?php defined( 'ABSPATH' ) or die( 'Nothing to see here.' ); // Security (disable direct access)
 
 /**
- * 목록 페이지. $publish_list, $pending_list, $close_list 는 GOYO_Bd_UX_Popup_Admin::admin_list() 에서 주입합니다.
+ * 목록 페이지. $publish_list, $pending_list, $close_list 는 GOYO_Popup_Admin::admin_list() 에서 주입합니다.
  *
  * @var array $publish_list
  * @var array $pending_list
@@ -12,7 +12,7 @@
 
 <div  id="goyo_popup" class="goyo_popup_list wrap">
     <div class="goyo_popup_head">
-        <a href="<?php echo admin_url( 'admin.php?page=bd-ux-popup-config' ); ?>" class="goyopopup_head_btn" style="display: none;"><span>팝업 공통 설정</span></a>
+        <a href="<?php echo admin_url( 'admin.php?page=goyo-popup-config' ); ?>" class="goyopopup_head_btn" style="display: none;"><span><?php echo esc_html__( '팝업 공통 설정', 'goyo-popup' ); ?></span></a>
         <div class="goyo_popup_head_inner">
 			<h1 class="goyo_popup_title" lang="en">POPUP </h1>
 		</div>
@@ -23,12 +23,12 @@
         <div class="goyo_popup_list_boxWrap col2">
             <div class="goyo_popup_list_box goyo_popup_publish_box">
                 <h2>
-                    <span>게시 중 (<span class="list_count"><?php printf( '%d', count( $publish_list ) ); ?></span>)</span>
+                    <span><?php echo esc_html__( '게시중 (', 'goyo-popup' ); ?><span class="list_count"><?php printf( '%d', count( $publish_list ) ); ?></span>)</span>
                 </h2>
                 <div class="goyo_popup_item_wrap">
                     <div class="goyo_popup_item add_button">
                         <div class="goyo_popup_item_add">
-                            <a href="<?php echo admin_url( 'admin-ajax.php?action=goyopopup_admin_form' ); ?>"><span>팝업추가</span></a>
+                            <a href="<?php echo admin_url( 'admin-ajax.php?action=goyopopup_admin_form' ); ?>"><span><?php echo esc_html__( '팝업추가', 'goyo-popup' ); ?></span></a>
                         </div><!-- .goyo_popup_item_add -->
                     </div><!-- .goyo_popup_item -->
 
@@ -56,10 +56,10 @@
                                     <?php endif; ?>
                                     <div class="goyo_popup_item_util">
                                         <div class="goyo_popup_item_util_inner">
-                                            <button type="button" class="btn_preview"><span>미리보기</span></button>
+                                            <button type="button" class="btn_preview"><span><?php echo esc_html__( '미리보기', 'goyo-popup' ); ?></span></button>
                                             <div class="goyo_popup_item_util_down_btn">
-                                                <button type="button" class="btn_modify"><span>수정</span></button>
-                                                <button type="button" class="btn_delete"><span>삭제</span></button>
+                                                <button type="button" class="btn_modify"><span><?php echo esc_html__( '수정', 'goyo-popup' ); ?></span></button>
+                                                <button type="button" class="btn_delete"><span><?php echo esc_html__( '삭제', 'goyo-popup' ); ?></span></button>
                                             </div><!-- .goyo_popup_item_util_down_btn -->
                                         </div><!-- .goyo_popup_item_util_inner -->
                                     </div><!-- .goyo_popup_item_util -->
@@ -67,7 +67,7 @@
 
                                 <?php if ( $is_always ) : ?>
 
-                                    <span class="post_date">항상 노출</span>
+                                    <span class="post_date"><?php echo esc_html__( '항상 노출', 'goyo-popup' ); ?></span>
 
                                 <?php else : ?>
 
@@ -87,13 +87,13 @@
 
             <div class="goyo_popup_list_box goyo_popup_coming_box">
                 <h2>
-                    <span>게시 예정 (<span class="list_count"><?php printf( '%d', count( $pending_list ) ); ?></span>)</span>
+                    <span><?php echo esc_html__( '게시 예정 (', 'goyo-popup' ); ?><span class="list_count"><?php printf( '%d', count( $pending_list ) ); ?></span>)</span>
                 
                 </h2>
                 <div class="goyo_popup_item_wrap">
                     <div class="goyo_popup_item add_button">
                         <div class="goyo_popup_item_add">
-                            <a href="<?php echo admin_url( 'admin-ajax.php?action=goyopopup_admin_form' ); ?>"><span>팝업추가</span></a>
+                            <a href="<?php echo admin_url( 'admin-ajax.php?action=goyopopup_admin_form' ); ?>"><span><?php echo esc_html__( '팝업추가', 'goyo-popup' ); ?></span></a>
                         </div><!-- .goyo_popup_item_add -->
                     </div><!-- .goyo_popup_item -->
 
@@ -121,10 +121,10 @@
                                     <?php endif; ?>
                                     <div class="goyo_popup_item_util">
                                         <div class="goyo_popup_item_util_inner">
-                                            <button type="button" class="btn_preview"><span>미리보기</span></button>
+                                            <button type="button" class="btn_preview"><span><?php echo esc_html__( '미리보기', 'goyo-popup' ); ?></span></button>
                                             <div class="goyo_popup_item_util_down_btn">
-                                                <button type="button" class="btn_modify"><span>수정</span></button>
-                                                <button type="button" class="btn_delete"><span>삭제</span></button>
+                                                <button type="button" class="btn_modify"><span><?php echo esc_html__( '수정', 'goyo-popup' ); ?></span></button>
+                                                <button type="button" class="btn_delete"><span><?php echo esc_html__( '삭제', 'goyo-popup' ); ?></span></button>
                                             </div><!-- .goyo_popup_item_util_down_btn -->
                                         </div><!-- .goyo_popup_item_util_inner -->
                                     </div><!-- .goyo_popup_item_util -->
@@ -132,7 +132,7 @@
 
                                 <?php if ( $is_always ) : ?>
 
-                                    <span class="post_date">항상 노출</span>
+                                    <span class="post_date"><?php echo esc_html__( '항상 노출', 'goyo-popup' ); ?></span>
 
                                 <?php else : ?>
 
@@ -152,7 +152,7 @@
 
             <div class="goyo_popup_list_box goyo_popup_stop_box">
                 <h2>
-                    <span>게시 중지 (<span class="list_count"><?php printf( '%d', count( $close_list ) ); ?></span>)</span>
+                    <span><?php echo esc_html__( '게시 중지 (', 'goyo-popup' ); ?><span class="list_count"><?php printf( '%d', count( $close_list ) ); ?></span>)</span>
                 
                 </h2>
                 <div class="goyo_popup_item_wrap">
@@ -181,24 +181,24 @@
                                     <?php endif; ?>
                                     <div class="goyo_popup_item_util">
                                         <div class="goyo_popup_item_util_inner">
-                                            <button type="button" class="btn_preview"><span>미리보기</span></button>
+                                            <button type="button" class="btn_preview"><span><?php echo esc_html__( '미리보기', 'goyo-popup' ); ?></span></button>
                                             <div class="goyo_popup_item_util_down_btn">
-                                                <button type="button" class="btn_modify"><span>수정</span></button>
-                                                <button type="button" class="btn_delete"><span>삭제</span></button>
+                                                <button type="button" class="btn_modify"><span><?php echo esc_html__( '수정', 'goyo-popup' ); ?></span></button>
+                                                <button type="button" class="btn_delete"><span><?php echo esc_html__( '삭제', 'goyo-popup' ); ?></span></button>
                                             </div><!-- .goyo_popup_item_util_down_btn -->
                                         </div><!-- .goyo_popup_item_util_inner -->
                                     </div><!-- .goyo_popup_item_util -->
 
                                     <?php if ( $is_end ) : ?>
 
-                                        <p class="term_end_sticker"><span>기간종료</span></p>
+                                        <p class="term_end_sticker"><span><?php echo esc_html__( '기간종료', 'goyo-popup' ); ?></span></p>
 
                                     <?php endif; ?>
                                 </div><!-- .goyo_popup_item_fig -->
 
                                 <?php if ( $is_always ) : ?>
 
-                                    <span class="post_date">항상 노출</span>
+                                    <span class="post_date"><?php echo esc_html__( '항상 노출', 'goyo-popup' ); ?></span>
 
                                 <?php else : ?>
 
@@ -221,7 +221,7 @@
         <div class="goyo_popup_info" style="display: none;">
             <p class="goyo_popup_info_title" >POPUP INFO</p>
             <ul class="goyo_popup_info_list">
-                <li>Drag&amp;Drop 을 통해 팝업의 노출 순서를 수정할 수 있습니다. </li>
+                <li><?php echo esc_html__( 'Drag&Drop 을 통해 팝업의 노출 순서를 수정할 수 있습니다.', 'goyo-popup' ); ?> </li>
             </ul><!-- .goyo_popup_info_list -->
         </div><!-- .goyo_popup_info -->
     </div><!-- .goyo_popup_contents -->

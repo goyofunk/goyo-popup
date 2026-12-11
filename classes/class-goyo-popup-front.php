@@ -1,7 +1,7 @@
 <?php defined( 'ABSPATH' ) or die( 'Nothing to see here.' ); // Security (disable direct access).
 
-if ( ! class_exists( 'GOYO_Bd_UX_Popup_Front' ) ) {
-    class GOYO_Bd_UX_Popup_Front extends GOYO_Bd_UX_Popup_Basic {
+if ( ! class_exists( 'GOYO_Popup_Front' ) ) {
+    class GOYO_Popup_Front extends GOYO_Popup_Basic {
         public static function init() {
             return new self();
         }
@@ -13,6 +13,9 @@ if ( ! class_exists( 'GOYO_Bd_UX_Popup_Front' ) ) {
             add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
             add_action( 'rest_api_init', array( $this, 'register_routes' ) );
 
+            add_action( 'wp_ajax_goyo_popup', array( $this, 'ajax_popup_action' ) );
+            add_action( 'wp_ajax_nopriv_goyo_popup', array( $this, 'ajax_popup_action' ) );
+            // Accept requests from cached pages generated before the rename.
             add_action( 'wp_ajax_GOYO_Bd_UX_popup', array( $this, 'ajax_popup_action' ) );
             add_action( 'wp_ajax_nopriv_GOYO_Bd_UX_popup', array( $this, 'ajax_popup_action' ) );
         }
@@ -47,24 +50,17 @@ if ( ! class_exists( 'GOYO_Bd_UX_Popup_Front' ) ) {
             }
 
             if ( count( $list ) > 0 ) {
-                wp_enqueue_style( 'GOYOP-popup-show', GOYO_Bd_UX_POPUP_URL . '/css/goyo-popup-show.css', null, '1.1.5' );
+                wp_enqueue_style( 'GOYOP-popup-show', GOYO_POPUP_URL . '/css/goyo-popup-show.css', null, '1.1.7' );
                 wp_enqueue_style( 'GOYOP-font-awesome', 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css', array(), '4.7.0' );
 
                 wp_enqueue_script( 'jquery-ui-draggable' );
-                wp_enqueue_script( 'GOYOP-jquery-cookie', GOYO_Bd_UX_POPUP_URL . '/js/jquery.cookie.js', array( 'jquery' ), '1.4.0', true );
-                wp_enqueue_script( 'GOYOP-imageloaded', GOYO_Bd_UX_POPUP_URL . '/js/imagesloaded.pkgd.min.js', array( 'jquery' ), '3.1.8', true );
-                wp_enqueue_script( 'GOYOP-show-script', GOYO_Bd_UX_POPUP_URL . '/js/goyo-popup-show.js', array( 'jquery', 'GOYOP-jquery-cookie' ), '1.1.12', true );
+                wp_enqueue_script( 'GOYOP-jquery-cookie', GOYO_POPUP_URL . '/js/jquery.cookie.js', array( 'jquery' ), '1.4.0', true );
+                wp_enqueue_script( 'GOYOP-imageloaded', GOYO_POPUP_URL . '/js/imagesloaded.pkgd.min.js', array( 'jquery' ), '3.1.8', true );
+                wp_enqueue_script( 'GOYOP-show-script', GOYO_POPUP_URL . '/js/goyo-popup-show.js', array( 'jquery', 'GOYOP-jquery-cookie' ), '1.1.15', true );
 
                 wp_localize_script( 'GOYOP-show-script', '__GOYOP', $this->get_frontend_script_data() );
 
-                $template = 'bd-ux-popup-' . $type . '.php';
-
-                // Include list Custom Template if exist.
-                $template_path = get_template_directory() . '/' . $template;
-
-                if ( ! file_exists( $template_path ) ) {
-                    $template_path = GOYO_Bd_UX_POPUP_PATH . 'templates/' . $template;
-                }
+                $template_path = $this->template_path( $type );
 
                 ob_start();
                 include $template_path;
@@ -96,13 +92,13 @@ if ( ! class_exists( 'GOYO_Bd_UX_Popup_Front' ) ) {
 
             // 활성화된 팝업이 있을 때만 파일 로드
             if ( count( $list ) > 0 ) {
-                wp_enqueue_style( 'GOYOP-popup-show', GOYO_Bd_UX_POPUP_URL . '/css/goyo-popup-show.css', null, '1.1.5' );
+                wp_enqueue_style( 'GOYOP-popup-show', GOYO_POPUP_URL . '/css/goyo-popup-show.css', null, '1.1.7' );
                 wp_enqueue_style( 'GOYOP-font-awesome', 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css', array(), '4.7.0' );
 
                 wp_enqueue_script( 'jquery-ui-draggable' );
-                wp_enqueue_script( 'GOYOP-jquery-cookie', GOYO_Bd_UX_POPUP_URL . '/js/jquery.cookie.js', array( 'jquery' ), '1.4.0', true );
-                wp_enqueue_script( 'GOYOP-imageloaded', GOYO_Bd_UX_POPUP_URL . '/js/imagesloaded.pkgd.min.js', array( 'jquery' ), '3.1.8', true );
-                wp_enqueue_script( 'GOYOP-show-script', GOYO_Bd_UX_POPUP_URL . '/js/goyo-popup-show.js', array( 'jquery', 'GOYOP-jquery-cookie' ), '1.1.12', true );
+                wp_enqueue_script( 'GOYOP-jquery-cookie', GOYO_POPUP_URL . '/js/jquery.cookie.js', array( 'jquery' ), '1.4.0', true );
+                wp_enqueue_script( 'GOYOP-imageloaded', GOYO_POPUP_URL . '/js/imagesloaded.pkgd.min.js', array( 'jquery' ), '3.1.8', true );
+                wp_enqueue_script( 'GOYOP-show-script', GOYO_POPUP_URL . '/js/goyo-popup-show.js', array( 'jquery', 'GOYOP-jquery-cookie' ), '1.1.15', true );
 
                 wp_localize_script( 'GOYOP-show-script', '__GOYOP', $this->get_frontend_script_data() );
             }
@@ -111,26 +107,32 @@ if ( ! class_exists( 'GOYO_Bd_UX_Popup_Front' ) ) {
 
         /** 프론트 스크립트에 넘길 변수(설정 ▸ 일반 타임존 기준 로컬 날짜) */
         private function get_frontend_script_data() {
+            $config = $this->get_config();
+
             return array(
                 'home_url'             => get_home_url(),
                 'blog_id'              => get_current_blog_id(),
                 'language'             => get_locale(),
                 'is_home'              => is_front_page() || is_home(),
                 'site_calendar_date'    => function_exists( 'wp_date' ) ? wp_date( 'Y-m-d' ) : date_i18n( 'Y-m-d' ),
+                'position'              => $this->is_set( $config[ 'position' ], array( 'type' => 'center' ) ),
             );
         }
 
 
         public function register_routes() {
-            register_rest_route(
-                'goyo-bd-ux-popup',
-                '/list/',
-                array(
-                    'methods'             => WP_REST_Server::READABLE,
-                    'callback'            => array( $this, 'popup_list' ),
-                    'permission_callback' => '__return_true',
-                )
-            );
+            // The legacy namespace supports cached pages during upgrades.
+            foreach ( array( 'goyo-popup', 'goyo-bd-ux-popup' ) as $namespace ) {
+                register_rest_route(
+                    $namespace,
+                    '/list/',
+                    array(
+                        'methods'             => WP_REST_Server::READABLE,
+                        'callback'            => array( $this, 'popup_list' ),
+                        'permission_callback' => '__return_true',
+                    )
+                );
+            }
         }
 
 
@@ -180,12 +182,12 @@ if ( ! class_exists( 'GOYO_Bd_UX_Popup_Front' ) ) {
                 $list = $this->get_list( 'publish', $type );
                 $config = $this->get_config();
 
-                if ( ! is_textdomain_loaded( 'goyo-bd-ux-popup' ) && $language !== '' ) {
-                    $mo_file = sprintf( '%s.mo', $language );
-                    $mo_path = path_join( path_join( GOYO_Bd_UX_POPUP_PATH, 'languages' ), $mo_file );
+                if ( ! is_textdomain_loaded( 'goyo-popup' ) && $language !== '' ) {
+                    $mo_file = sprintf( 'goyo-popup-%s.mo', $language );
+                    $mo_path = path_join( path_join( GOYO_POPUP_PATH, 'languages' ), $mo_file );
 
                     if ( file_exists( $mo_path ) ) {
-                        load_textdomain( 'goyo-bd-ux-popup', $mo_path );
+                        load_textdomain( 'goyo-popup', $mo_path );
                     }
                 }
 
@@ -213,13 +215,7 @@ if ( ! class_exists( 'GOYO_Bd_UX_Popup_Front' ) ) {
                 }
 
                 if ( count( $list ) > 0 ) {
-                    $template = 'bd-ux-popup-' . $type . '.php';
-
-                    $template_path = get_template_directory() . '/' . $template;
-
-                    if ( ! file_exists( $template_path ) ) {
-                        $template_path = GOYO_Bd_UX_POPUP_PATH . 'templates/' . $template;
-                    }
+                    $template_path = $this->template_path( $type );
 
                     ob_start();
                     include $template_path;
@@ -273,4 +269,4 @@ if ( ! class_exists( 'GOYO_Bd_UX_Popup_Front' ) ) {
     }
 }
 
-if ( method_exists( 'GOYO_Bd_UX_Popup_Front', 'init' ) ) GOYO_Bd_UX_Popup_Front::init();
+if ( method_exists( 'GOYO_Popup_Front', 'init' ) ) GOYO_Popup_Front::init();

@@ -75,14 +75,21 @@
 #goyo_popup_container.mobile .goyo_popup_close {width: 40px;height: 40px;right: 0;bottom: 0;border-left: 1px solid #666;}
 #goyo_popup_container.mobile .goyo_popup_close > i {font-size: 0;line-height: 40px;color: transparent;background-image: url(../img/g-icon-colse.svg);background-repeat: no-repeat;background-position: center;background-size: 20px 20px;}
 @media (max-width:520px) {
-#goyo_popup_container.mobile .goyo_popup_item {width:90vw;max-width:90vw;height:auto;margin-right:0;}
-#goyo_popup_container.mobile.only_one_slide .goyo_popup_item {width:90vw;max-width:90vw;height:auto;}
+/* 어떤 경우에도 팝업 폭이 320px 을 넘지 않도록 강제 - 이미지/텍스트박스는 aspect-ratio(또는 원본 이미지 비율)로 세로도 함께 축소됨 */
+#goyo_popup_container.mobile .goyo_popup_item {width:90vw;max-width:320px;height:auto;margin-right:0;}
+#goyo_popup_container.mobile.only_one_slide .goyo_popup_item {width:90vw;max-width:320px;height:auto;}
+#goyo_popup_container.mobile .goyo_popup_item.goyo_popup_item_text_only {max-width:320px;}
+#goyo_popup_container.mobile.only_one_slide .goyo_popup_item.goyo_popup_item_text_only {max-width:320px;}
 #goyo_popup_container.mobile img {width:100% !important;max-width:100%;height:auto !important;}
 #goyo_popup_container.mobile .goyo_popup_item_text_only .goyo_popup_item_content {min-height:0;}
 #goyo_popup_container.mobile .goyo_popup_item_text_only .goyo_popup_text_only_box {width:100% !important;max-width:100%;height:auto !important;min-height:0;}
+
+#goyo_popup_container.pc .goyo_popup_item {max-width:320px;height:auto !important;}
+#goyo_popup_container.pc .goyo_popup_item_content img {width:100% !important;max-width:320px !important;height:auto !important;}
+#goyo_popup_container.pc .goyo_popup_text_only_box {width:100% !important;max-width:320px !important;height:auto !important;min-height:0;}
 }
 
-html.mobile body.bd_ux_popup_scroll_remove {overflow:hidden;}
+html.mobile body.goyo_popup_scroll_remove {overflow:hidden;}
 #goyo_popup_container.mobile.only_one_slide {position: fixed;display: block;top: 0;left: 0;width: 100%;height: 100%;z-index: 999999;}
 #goyo_popup_container.mobile.only_one_slide #goyo_popup_mobile_close_all {display: block; font-size:0; width:100%; height:100%;top:0; left:0;}
 #goyo_popup_container.mobile.only_one_slide #goyo_popup_mobile_close_all > span:before {font-size:0;}

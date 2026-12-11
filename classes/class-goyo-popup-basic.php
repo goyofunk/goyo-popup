@@ -1,20 +1,27 @@
 <?php defined( 'ABSPATH' ) or die( 'Nothing to see here.' ); // Security (disable direct access).
 
-if ( ! class_exists( 'GOYO_Bd_UX_Popup_Basic' ) ) {
-    class GOYO_Bd_UX_Popup_Basic {
+if ( ! class_exists( 'GOYO_Popup_Basic' ) ) {
+    class GOYO_Popup_Basic {
         protected function get_config( $is_default = false ) {
             $default = array(
                 'style'     => 'type1',
+                'position'  => array(
+                                'type'      => 'center',
+                                'left'      => array( 'value' => 50, 'unit' => 'px' ),
+                                'top'       => array( 'value' => 50, 'unit' => 'px' ),
+                            ),
+                'notoday_background' => '#000000',
                 'shadow'    => array(
-                                'use'       => 'N',
-                                'x'         => 10,
-                                'y'         => 10,
-                                'size'      => 50,
-                                'color'     => '#000000'
+                                'use'       => 'Y',
+                                'x'         => 5,
+                                'y'         => 5,
+                                'size'      => 25,
+                                'color'     => '#000000',
+                                'opacity'   => 0.2,
                             ),
                 'overlay'   => array(
                                 'color'     => '#000000',
-                                'opacity'   => 60,
+                                'opacity'   => 0,
                             ),
                 'mobile'    => array(
                                 'default'   => '#ffffff',
@@ -265,7 +272,30 @@ if ( ! class_exists( 'GOYO_Bd_UX_Popup_Basic' ) ) {
         protected function table() {
             global $wpdb;
 
-            return $wpdb->prefix . GOYO_Bd_UX_POPUP_TABLE;
+            return self::table_name();
+        }
+
+        /** Reuse existing records; fresh installations use the canonical table. */
+        public static function table_name() {
+            global $wpdb;
+            foreach ( array( 'goyo_bd_ux_popup', 'GOYO_Bd_UX_popup' ) as $suffix ) {
+                $table = $wpdb->prefix . $suffix;
+                if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) ) ) {
+                    return $table;
+                }
+            }
+            return $wpdb->prefix . GOYO_POPUP_TABLE;
+        }
+
+        protected function template_path( $type ) {
+            $template = 'goyo-popup-' . $type . '.php';
+            $theme_path = get_template_directory() . '/';
+            if ( file_exists( $theme_path . $template ) ) {
+                return $theme_path . $template;
+            }
+            // Preserve existing theme overrides.
+            $legacy = $theme_path . 'bd-ux-popup-' . $type . '.php';
+            return file_exists( $legacy ) ? $legacy : GOYO_POPUP_PATH . 'templates/' . $template;
         }
 
         protected function now( $format = 'Y-m-d H:i:s' ) {
@@ -312,6 +342,26 @@ if ( ! class_exists( 'GOYO_Bd_UX_Popup_Basic' ) ) {
             return $array;
         }
 
+
+        // HEX 색상 + 투명도(0~1) -> "rgba(r, g, b, a)" 문자열 변환 (팝업 그림자 색상에 사용)
+        protected function hex_to_rgba( $hex, $alpha = 1 ) {
+            $hex = ltrim( (string) $hex, '#' );
+
+            if ( strlen( $hex ) === 3 ) {
+                $hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+            }
+
+            if ( ! preg_match( '/^[0-9a-fA-F]{6}$/', $hex ) ) {
+                $hex = '000000';
+            }
+
+            $r = hexdec( substr( $hex, 0, 2 ) );
+            $g = hexdec( substr( $hex, 2, 2 ) );
+            $b = hexdec( substr( $hex, 4, 2 ) );
+            $a = min( 1, max( 0, (float) $alpha ) );
+
+            return "rgba({$r}, {$g}, {$b}, {$a})";
+        }
 
         protected function get_image_src( $image_id = 0, $size = 'thumbnail' ) {
             try {
